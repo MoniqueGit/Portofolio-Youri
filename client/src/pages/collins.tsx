@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { BoutonTheme, MentionTheme } from "@/components/bouton-theme";
 import { Bouton } from "@/components/bouton";
 import { Fin } from "@/components/layout";
 import { Readout } from "@/components/motion";
@@ -40,21 +41,25 @@ export default function Collins() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {profile.firstName} {profile.lastName}
         </Link>
-        <a
-          href={collins.site}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cr-btn cr-btn-mini cr-btn-creux"
-        >
-          <span className="sr-only sm:not-sr-only">
-            <Roule>collinsaerospace.com</Roule>
-          </span>
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <div className="cr-nav-fin">
+          <BoutonTheme />
+          <a
+            href={collins.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cr-btn cr-btn-mini cr-btn-creux"
+          >
+            <span className="sr-only sm:not-sr-only">
+              <Roule>collinsaerospace.com</Roule>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </header>
 
       <main>
         <section className="cr-ouverture">
+          <MentionTheme />
           <div className="cr-ouverture-carte">
             <img src={`${b}crimson/dune.webp`} alt="" width={1536} height={1024} />
             <div className="cr-pose">
@@ -139,7 +144,7 @@ export default function Collins() {
         <section className="cr-section py-[clamp(3.5rem,6vw,5.5rem)]">
           <div className="cr-cadre">
             <Tete titre="Ce que j'y fais" />
-            <div className="mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] max-w-[44rem] rounded-[14px] bg-surface p-7 ring-1 ring-white/10 sm:p-10">
+            <div className="mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] max-w-[44rem] rounded-[14px] bg-surface p-7 ring-1 ring-foreground/10 sm:p-10">
               <Periode>{`Depuis ${alternance.start}`}</Periode>
               <p className="type-heading mt-3">{alternance.role}</p>
               {situation && <p className="mt-2 text-muted-foreground first-letter:uppercase">{situation}</p>}

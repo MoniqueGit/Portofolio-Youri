@@ -55,7 +55,7 @@ function Identite() {
       </h3>
       <ul className="mt-5 w-full text-left text-[0.9375rem] sm:text-[1rem]">
         {contactLinks.map(({ icon: Icone, label, href, external }) => (
-          <li key={label} className="flex min-h-12 items-center gap-3 border-t border-white/10">
+          <li key={label} className="flex min-h-12 items-center gap-3 border-t border-foreground/10">
             <Icone className="h-4 w-4 shrink-0" aria-hidden="true" />
             {href ? (
               <a
@@ -74,7 +74,7 @@ function Identite() {
                 type="button"
                 onClick={copier}
                 aria-label={copie ? "Adresse copiée" : "Copier l'adresse e-mail"}
-                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-lg transition-colors hover:bg-white/10"
+                className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-lg transition-colors hover:bg-foreground/10"
               >
                 {copie ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               </button>

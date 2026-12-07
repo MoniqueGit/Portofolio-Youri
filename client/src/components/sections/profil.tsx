@@ -28,8 +28,10 @@ function Manifeste() {
       const encres = texte.current?.querySelectorAll<HTMLElement>(".cr-encre");
       if (!encres) return;
       const r = borne((vh * 0.45 - boite.top) / (boite.height - vh * 0.75));
+      // En mode blanc, le texte à venir doit déjà pouvoir se lire.
+      const pale = document.documentElement.dataset.theme === "clair" ? 0.62 : 0.3;
       encres.forEach((m, i) => {
-        m.style.opacity = (0.3 + 0.7 * borne(r * (encres.length + 5) - i)).toFixed(2);
+        m.style.opacity = (pale + (1 - pale) * borne(r * (encres.length + 5) - i)).toFixed(2);
       });
     },
     () => texte.current?.querySelectorAll<HTMLElement>(".cr-encre").forEach((m) => (m.style.opacity = "")),
@@ -140,6 +142,25 @@ const ENGAGEMENTS = [
 const EVENTAIL = [-7, 0, 6];
 
 /**
+ * Le panneau survolé s'incline vers la souris et accroche la lumière. L'effet porte
+ * sur `.cr-panneau-corps`, jamais sur `.cr-panneau`, dont le défilement écrit le
+ * `transform` : les deux mouvements s'additionnent sans se disputer.
+ */
+function incliner(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  const { left, top, width, height } = el.getBoundingClientRect();
+  const x = borne((e.clientX - left) / width) - 0.5;
+  const y = borne((e.clientY - top) / height) - 0.5;
+  // Une fois le panneau retourné, son axe horizontal l'est aussi.
+  const sens = new DOMMatrix(getComputedStyle(el).transform).m11 < 0 ? -1 : 1;
+  el.style.setProperty("--rx", `${(-y * 13 * sens).toFixed(2)}deg`);
+  el.style.setProperty("--ry", `${(x * 15).toFixed(2)}deg`);
+  el.style.setProperty("--ex", `${(x * 100).toFixed(1)}%`);
+  el.style.setProperty("--ey", `${(y * 100).toFixed(1)}%`);
+}
+
+/**
  * Une seule image, coupée en trois, dont chaque morceau se retourne.
  * Uniquement des `transform` : les panneaux gardent leur taille.
  */
@@ -173,7 +194,6 @@ function Triptyque() {
       });
     },
     () => {
-      cartes.current?.removeAttribute("data-coupe");
       panneaux()?.forEach((el) => (el.style.transform = ""));
     },
   );
@@ -194,28 +214,33 @@ function Triptyque() {
         <h2 className="type-title text-center">
           <TitreItalique>Trois engagements, menés en même temps</TitreItalique>
         </h2>
-        <div ref={cartes} className="cr-trip-cartes" onFocusCapture={reveler}>
+        <div ref={cartes} className="cr-trip-cartes" data-coupe={epingle ? undefined : ""} onFocusCapture={reveler}>
           {ENGAGEMENTS.map((e, i) => (
-            <div key={e.titre} className="cr-panneau">
-              <div
-                className="cr-face-avant"
-                aria-hidden="true"
-                style={{ backgroundImage: `url(${b}crimson/dune.webp)`, backgroundPosition: `${i * 50}% 50%` }}
-              />
-              <article className={`cr-face-dos cr-ton-${e.ton}`}>
-                <Periode ton>{e.periode}</Periode>
-                <h3 className="font-serif">{e.titre}</h3>
-                <p className="mt-2">{e.lieu}</p>
-                <div className="mt-auto pt-6">
-                  <p className="!text-[1.0625rem] font-medium">{e.texte}</p>
-                  <p className="mt-1.5">{e.points.join(", ")}</p>
-                  {e.href && (
-                    <Link href={e.href} className="mt-3 inline-flex min-h-11 items-center border-b border-current text-[0.9375rem] font-medium">
-                      <Roule>{e.lien}</Roule>
-                    </Link>
-                  )}
+            <div key={e.titre} className="cr-panneau" onPointerMove={incliner}>
+              <div className="cr-panneau-corps">
+                <div
+                  className="cr-face-avant"
+                  aria-hidden="true"
+                  style={{ backgroundImage: `url(${b}crimson/dune.webp)`, backgroundPosition: `${i * 50}% 50%` }}
+                >
+                  <span className="cr-eclat" />
                 </div>
-              </article>
+                <article className={`cr-face-dos cr-ton-${e.ton}`}>
+                  <span className="cr-eclat" aria-hidden="true" />
+                  <Periode ton>{e.periode}</Periode>
+                  <h3 className="font-serif">{e.titre}</h3>
+                  <p className="mt-2">{e.lieu}</p>
+                  <div className="mt-auto pt-6">
+                    <p className="!text-[1.0625rem] font-medium">{e.texte}</p>
+                    <p className="mt-1.5">{e.points.join(", ")}</p>
+                    {e.href && (
+                      <Link href={e.href} className="mt-3 inline-flex min-h-11 items-center border-b border-current text-[0.9375rem] font-medium">
+                        <Roule>{e.lien}</Roule>
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              </div>
             </div>
           ))}
         </div>

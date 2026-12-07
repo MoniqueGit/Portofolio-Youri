@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Bouton } from "@/components/bouton";
+import { MentionTheme } from "@/components/bouton-theme";
 import { borne, useMedia, useScene } from "@/components/scene";
 import { Slot3D } from "@/components/slot-3d";
 import { profile } from "@/content/profile";
@@ -31,6 +32,7 @@ export function Hero() {
 
   return (
     <section id="top" ref={section} className="cr-hero">
+      <MentionTheme />
       <div className="cr-hero-carte">
         <img className="cr-hero-fond" src={`${b}crimson/hero.webp`} alt="" width={1583} height={993} />
 

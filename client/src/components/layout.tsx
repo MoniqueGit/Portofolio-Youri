@@ -4,6 +4,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { navItems, profile } from "@/content/profile";
 import { EASE } from "@/components/motion";
+import { BoutonTheme } from "@/components/bouton-theme";
 import { Roule } from "@/components/scene";
 import { Slot3D } from "@/components/slot-3d";
 
@@ -88,7 +89,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="cr-nav-fin">
+          <BoutonTheme />
           <a href={`${b}${profile.cvFile}`} download="CV_Youri_Figuie.pdf" className="cr-btn cr-btn-mini">
             <Roule>Mon CV</Roule>
           </a>
@@ -109,7 +111,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {menuOpen && (
           <motion.div
             id="menu-mobile"
-            className="fixed inset-0 z-40 overflow-y-auto bg-black min-[60rem]:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-background min-[60rem]:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

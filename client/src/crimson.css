@@ -234,6 +234,47 @@
     background: hsl(var(--rouge));
   }
 
+  .cr-nav-fin {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .cr-theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+    transition: background-color 0.3s;
+  }
+  /* Invitation à passer en blanc : en haut de page, elle part avec le défilement. */
+  .cr-mention {
+    position: absolute;
+    z-index: 2;
+    top: 6.75rem;
+    right: 3.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgb(16 0 0 / 0.72);
+    color: #fff;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .cr-mention > span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   .cr-burger {
     display: grid;
     place-items: center;
@@ -449,7 +490,7 @@
     z-index: 1;
     inset: 0 auto 0 0;
     width: 12%;
-    background: linear-gradient(90deg, #000, transparent);
+    background: linear-gradient(90deg, hsl(var(--background)), transparent);
   }
   .cr-bande::after {
     inset: 0 0 0 auto;
@@ -526,12 +567,37 @@
     display: none;
   }
   .cr-face-dos {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 17rem;
     padding: 1.75rem;
     border-radius: 10px;
     box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  /* L'éclat qui suit la souris, sous le texte. */
+  .cr-face-avant,
+  .cr-face-dos {
+    isolation: isolate;
+    --eclat: rgb(255 255 255 / 0.3);
+  }
+  .cr-eclat {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .cr-eclat::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(closest-side, var(--eclat), transparent 70%);
+    transform: translate3d(calc(var(--ex, 0%) / 2), calc(var(--ey, 0%) / 2), 0);
+    transition: transform 0.35s var(--ease-crimson);
   }
   .cr-face-dos h3 {
     margin-top: 1.25rem;
@@ -544,12 +610,14 @@
     line-height: 1.45;
   }
   .cr-ton-argent {
+    --eclat: rgb(255 255 255 / 0.85);
     color: #111;
     background:
       repeating-linear-gradient(115deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
       linear-gradient(165deg, #f0f0f0, #c4c4c4 75%, #b8b8b8);
   }
   .cr-ton-rouge {
+    --eclat: rgb(255 120 90 / 0.2);
     color: #fff;
     background: linear-gradient(180deg, #ad170d, #94100a 55%, #6f0a06);
   }
@@ -559,6 +627,7 @@
     box-shadow: 0 0 0 4px rgb(255 255 255 / 0.22);
   }
   .cr-ton-noir {
+    --eclat: hsl(var(--rouge) / 0.42);
     color: #e4e1da;
     background: linear-gradient(165deg, #2c2c2c, #161616);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 60px rgb(0 0 0 / 0.5);
@@ -569,6 +638,38 @@
       grid-template-columns: repeat(3, 1fr);
       width: min(68rem, 100%);
       margin-inline: auto;
+    }
+  }
+
+  /* Survol : seulement une fois les trois panneaux séparés. */
+  @media (hover: hover) and (pointer: fine) {
+    .cr-trip-cartes {
+      perspective: 1600px;
+    }
+    .cr-panneau-corps {
+      transition: transform 0.45s var(--ease-crimson);
+    }
+    .cr-face-avant,
+    .cr-face-dos {
+      transition: border-radius 0.3s, box-shadow 0.45s var(--ease-crimson);
+    }
+    [data-coupe]:has(.cr-panneau:hover) .cr-panneau-corps {
+      transform: scale(0.965);
+    }
+    [data-coupe] .cr-panneau:hover .cr-panneau-corps,
+    [data-coupe] .cr-panneau:focus-within .cr-panneau-corps {
+      transform: translate3d(0, -14px, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.035);
+    }
+    [data-coupe] .cr-panneau:hover :is(.cr-face-avant, .cr-face-dos) {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), 0 34px 64px -8px hsl(var(--rouge) / 0.55);
+    }
+    [data-coupe] .cr-panneau:hover .cr-eclat {
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+    [data-coupe] .cr-panneau .cr-panneau-corps {
+      transform: none !important;
     }
   }
 
@@ -603,6 +704,11 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
+    .cr-panneau-corps {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
     .cr-face-avant,
     .cr-face-dos {
       position: absolute;
@@ -615,7 +721,6 @@
       display: block;
       background-color: #b5100a;
       background-size: 300% 100%;
-      transition: border-radius 0.3s;
     }
     .cr-trip-cartes[data-coupe] .cr-face-avant {
       border-radius: 10px;
@@ -900,6 +1005,7 @@
 
   /* Carte d'ouverture d'une page secondaire. */
   .cr-ouverture {
+    position: relative;
     padding: 2rem;
   }
   .cr-ouverture-carte {
@@ -1061,6 +1167,12 @@
       background: rgb(70 70 70 / 0.95);
       transform: scale(1.08);
     }
+    .cr-theme:hover {
+      background: rgb(255 255 255 / 0.12);
+    }
+    .cr-mention:hover > span {
+      text-decoration-thickness: 2px;
+    }
     .cr-cartes:hover .cr-carte {
       transform: translateY(-8px);
     }
@@ -1079,13 +1191,26 @@
       height: 60px;
       padding: 0 0.375rem 0 1.125rem;
     }
+    .cr-theme {
+      padding: 0 0.75rem;
+    }
+    .cr-mention {
+      top: 4.875rem;
+      right: 1.25rem;
+      left: 1.25rem;
+      padding-inline: 0.5rem;
+      font-size: 0.8125rem;
+    }
     .cr-hero {
-      min-height: 42rem;
+      min-height: 45rem;
       padding: 0.75rem;
     }
+    .cr-hero-texte {
+      padding-top: 9rem;
+    }
     .cr-main-gauche {
-      top: 4.75rem;
-      width: min(70cqw, 27rem);
+      top: 7rem;
+      width: min(54cqw, 24rem);
     }
     .cr-main-droite {
       bottom: 3rem;
@@ -1108,6 +1233,7 @@
     }
     .cr-ouverture-carte {
       min-height: calc(100svh - 1.5rem);
+      padding-top: 9rem;
     }
     .cr-fin {
       padding: 0 0.75rem 0.75rem;
@@ -1115,6 +1241,18 @@
     .cr-pied {
       margin-inline: 1.125rem;
     }
+  }
+}
+
+@media (max-width: 479px) {
+  .cr-theme > span {
+    display: none;
+  }
+}
+/* Très petit écran : le CV reste proposé en ouverture et en fin de page. */
+@media (max-width: 349px) {
+  .cr-nav-fin:has(.cr-burger) > .cr-btn {
+    display: none;
   }
 }
 

@@ -1,0 +1,211 @@
+/*
+ * Mode blanc : les scènes de crimson.css dont la couleur est écrite en dur.
+ * Rien ici ne s'applique au mode d'origine.
+ *
+ * La règle : le texte est noir sur blanc, l'image rouge reste rouge mais ne
+ * passe plus derrière le texte.
+ */
+@layer components {
+  [data-theme="clair"] {
+    .cr-points {
+      background-image: radial-gradient(rgb(0 0 0 / 0.09) 1px, transparent 1.2px);
+    }
+
+    /* ── Commandes ───────────────────────────────────────────────────────── */
+
+    .cr-btn {
+      box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18);
+    }
+    .cr-btn-creux {
+      background: #fff;
+      color: hsl(var(--foreground));
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45);
+    }
+    .cr-theme {
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45);
+    }
+    .cr-filtre:not([aria-pressed="true"]) {
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45);
+    }
+    .cr-etiquette {
+      border-color: rgb(0 0 0 / 0.4);
+      color: hsl(var(--foreground));
+    }
+    .cr-fleche {
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45);
+    }
+
+    /* ── Navigation ──────────────────────────────────────────────────────── */
+
+    .cr-nav[data-pastille] {
+      background: #fff;
+      border-color: rgb(0 0 0 / 0.22);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+    }
+    .cr-liens a {
+      color: hsl(var(--foreground));
+    }
+
+    /* ── Hero : les mains sur blanc, la lueur rouge en haut ──────────────── */
+
+    .cr-hero-carte {
+      background:
+        radial-gradient(75% 62% at 50% 0%, hsl(var(--rouge) / 0.42), hsl(var(--rouge) / 0.12) 48%, transparent 78%),
+        #fff;
+      box-shadow: inset 0 0 0 1px hsl(var(--rouge) / 0.3);
+    }
+    .cr-hero-fond,
+    .cr-hero-carte::before {
+      display: none;
+    }
+    .cr-hero h1 {
+      color: hsl(var(--foreground));
+      text-shadow: none;
+    }
+    .cr-hero-texte p,
+    .cr-hero-pied {
+      color: hsl(var(--foreground));
+    }
+
+    /* ── Profil ──────────────────────────────────────────────────────────── */
+
+    .cr-outil {
+      color: hsl(var(--foreground));
+    }
+    .cr-tuile {
+      background: hsl(var(--surface));
+    }
+    .cr-face-dos {
+      box-shadow: 0 24px 50px rgb(0 0 0 / 0.16);
+    }
+    .cr-ton-argent {
+      background:
+        repeating-linear-gradient(115deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 3px),
+        linear-gradient(165deg, #f4f4f4, #dcdcdc 75%, #d2d2d2);
+    }
+    .cr-ton-noir {
+      --eclat: hsl(var(--rouge) / 0.16);
+      color: hsl(var(--foreground));
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3), 0 24px 50px rgb(0 0 0 / 0.16);
+    }
+
+    /* ── Projets ─────────────────────────────────────────────────────────── */
+
+    .cr-projets-titre {
+      text-shadow: none;
+    }
+
+    /* ── Fiches et contact ───────────────────────────────────────────────── */
+
+    .cr-carte {
+      background: linear-gradient(170deg, #fff, #f4f4f4);
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2), 0 24px 50px rgb(0 0 0 / 0.14);
+    }
+    .cr-carte h3 {
+      color: hsl(var(--foreground));
+    }
+    .cr-champ {
+      background: #fff;
+    }
+
+    /* ── Cartes d'ouverture et de fin : l'image à côté du texte, pas dessous ─ */
+
+    .cr-ouverture-carte,
+    .cr-fin-carte {
+      background: #fff;
+      color: hsl(var(--foreground));
+      box-shadow: inset 0 0 0 1px hsl(var(--rouge) / 0.3);
+    }
+    .cr-ouverture-carte {
+      gap: 1.75rem;
+    }
+    .cr-ouverture-carte::after,
+    .cr-fin-teinte {
+      display: none;
+    }
+    .cr-ouverture-carte > img {
+      position: static;
+      order: 1;
+      flex: 1 1 14rem;
+      min-height: 12rem;
+      height: 0;
+      border-radius: 10px;
+      object-position: 50% 62%;
+    }
+    .cr-ouverture-carte > :last-child {
+      order: 2;
+    }
+    .cr-ouverture-centre > img {
+      order: 0;
+      flex: 0 1 22rem;
+      margin-bottom: 2rem;
+    }
+    .cr-ouverture-centre {
+      gap: 0;
+    }
+    .cr-fin-texte {
+      flex: none;
+      padding-block: clamp(4rem, 9vh, 6.5rem) 3rem;
+      color: hsl(var(--foreground));
+    }
+    .cr-fin-visuel {
+      position: relative;
+      inset: auto;
+      order: 1;
+      flex: 1 1 18rem;
+      z-index: 0;
+    }
+    .cr-pied {
+      order: 2;
+      margin: 0;
+      padding-inline: 2rem;
+      border-color: transparent;
+      color: hsl(var(--foreground));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cr-btn:hover:not(:disabled) {
+        background: #7f0c07;
+      }
+      .fiche .cr-btn:hover:not(:disabled) {
+        background: #000;
+      }
+      .cr-btn-creux:hover:not(:disabled),
+      .cr-theme:hover,
+      .cr-fleche:hover,
+      .cr-filtre:hover:not([aria-pressed="true"]) {
+        background: #f0f0f0;
+      }
+      [data-coupe] .cr-panneau:hover :is(.cr-face-avant, .cr-face-dos) {
+        box-shadow: inset 0 0 0 1px hsl(var(--rouge) / 0.45), 0 30px 54px -10px hsl(var(--rouge) / 0.42);
+      }
+      .cr-tuile:hover {
+        background: #efefef;
+      }
+      .cr-ligne:hover h3 {
+        text-shadow: none;
+        color: hsl(var(--rouge-profond));
+      }
+    }
+
+    @media (max-width: 859px) {
+      /* Pas de mention à loger sous la navigation : la main remonte. */
+      .cr-hero-texte {
+        padding-top: 7rem;
+      }
+      .cr-main-gauche {
+        top: 5rem;
+        width: min(60cqw, 27rem);
+      }
+      .cr-ouverture-carte {
+        padding-top: 6.5rem;
+      }
+      .cr-pied {
+        padding-inline: 1.125rem;
+      }
+    }
+  }
+}
