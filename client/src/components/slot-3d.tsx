@@ -46,14 +46,14 @@ export function Slot3D({
   nom,
   repli,
   cadrage = "cover",
-  prioritaire = false,
+  image,
 }: {
   nom: string;
   /** Affiché quand l'emplacement n'a pas d'image (une icône, en général). */
   repli?: ReactNode;
   cadrage?: "cover" | "contain";
-  /** Image visible dès l'ouverture : chargée sans attendre. */
-  prioritaire?: boolean;
+  /** Remplace l'image simple, par exemple pour l'animer. */
+  image?: (src: string) => ReactNode;
 }) {
   const modele = modeles[nom] ?? {};
   const hote = useRef<HTMLDivElement>(null);
@@ -96,13 +96,15 @@ export function Slot3D({
       aria-hidden="true"
     >
       <div className="cr-slot-image">
-        {modele.poster ? (
+        {modele.poster && image ? (
+          image(`${b}crimson/${modele.poster}`)
+        ) : modele.poster ? (
           <img
             src={`${b}crimson/${modele.poster}`}
             alt=""
             draggable={false}
             decoding="async"
-            loading={prioritaire ? "eager" : "lazy"}
+            loading="lazy"
             style={{ objectFit: cadrage }}
           />
         ) : (

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Bouton } from "@/components/bouton";
 import { MentionTheme } from "@/components/bouton-theme";
+import { MainVivante } from "@/components/main-vivante";
 import { borne, useMedia, useScene } from "@/components/scene";
 import { Slot3D } from "@/components/slot-3d";
 import { profile } from "@/content/profile";
@@ -9,7 +10,8 @@ const b = import.meta.env.BASE_URL;
 
 /**
  * Les deux mains robotiques entrent par les bords à l'ouverture, se tendent
- * l'une vers l'autre, puis s'écartent quand on quitte l'écran.
+ * l'une vers l'autre et se balancent au vent, puis s'écartent quand on quitte
+ * l'écran.
  */
 export function Hero() {
   const section = useRef<HTMLElement>(null);
@@ -38,12 +40,12 @@ export function Hero() {
 
         <div ref={gauche} className="cr-main cr-main-gauche">
           <div className="cr-derive">
-            <Slot3D nom="hero-gauche" prioritaire />
+            <Slot3D nom="hero-gauche" image={(src) => <MainVivante src={src} cote="gauche" />} />
           </div>
         </div>
         <div ref={droite} className="cr-main cr-main-droite">
           <div className="cr-derive">
-            <Slot3D nom="hero-droite" prioritaire />
+            <Slot3D nom="hero-droite" image={(src) => <MainVivante src={src} cote="droite" />} />
           </div>
         </div>
 
