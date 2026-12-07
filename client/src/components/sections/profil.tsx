@@ -221,7 +221,7 @@ function Triptyque() {
                 <div
                   className="cr-face-avant"
                   aria-hidden="true"
-                  style={{ backgroundImage: `url(${b}crimson/dune.webp)`, backgroundPosition: `${i * 50}% 50%` }}
+                  style={{ backgroundImage: `url(${b}crimson/engagements.webp)`, backgroundPosition: `${i * 50}% 50%` }}
                 >
                   <span className="cr-eclat" />
                 </div>
