@@ -58,6 +58,7 @@
   - `client/src/pages/collins.tsx` — page dédiée `/collins`
   - `client/src/components/layout.tsx` — navigation, menu mobile, carte de fin (`Fin`)
   - `client/src/components/scene.tsx` — défilement (`useScene`), titres, libellés
+  - `client/src/components/module.tsx` — modules, circuit et piste rouge (`Bus`) qui les relie
   - `client/src/components/slot-3d.tsx`, `scene-3d.tsx` — affichage des modèles 3D
   - `client/src/components/project-dossier.tsx` — fenêtre d'un dossier de projet
   - `client/src/index.css` — jetons et portée `.fiche` ; `client/src/crimson.css` — scènes ;

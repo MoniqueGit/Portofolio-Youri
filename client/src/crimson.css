@@ -731,41 +731,454 @@
     }
   }
 
-  /* ── Lignes ────────────────────────────────────────────────────────────── */
+  /* ── Modules ───────────────────────────────────────────────────────────── */
 
-  .cr-lignes {
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-    border-top: 1px solid hsl(var(--border));
-  }
-  .cr-ligne {
+  /*
+   * L'habillage de tout ce qui n'est ni une fiche ni une image : une tête, où se
+   * dessine un circuit, et un corps. `data-ton="vif"` la passe au rouge ;
+   * `data-eteint`, posé par le Bus, attend que le signal arrive.
+   */
+  .cr-modules,
+  .cr-bus {
     display: grid;
-    gap: 1.5rem;
-    padding-block: 2.25rem;
-    border-bottom: 1px solid hsl(var(--border));
+    gap: clamp(1rem, 1.8vw, 1.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
-  .cr-ligne h3 {
-    transition: text-shadow 0.4s;
+  .cr-module {
+    --r: 14px;
+    position: relative;
+    display: grid;
+    border-radius: var(--r);
+    background: linear-gradient(165deg, #1b1b1b, #0f0f0f);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    transition: transform 0.6s var(--ease-crimson);
   }
-  .cr-ligne-visuel {
-    align-self: start;
-    aspect-ratio: 16 / 9;
-    border-radius: 6px;
+  .cr-module-tete,
+  .cr-module-corps {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(1.5rem, 2.7vw, 2.5rem);
+  }
+  .cr-module-tete {
+    --muted-foreground: 40 10% 84%;
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
+    border-radius: var(--r) var(--r) 0 0;
+    background: #1f1d1d;
+    color: hsl(var(--foreground));
+  }
+  /* La lumière : une couche à part, pour n'animer que son opacité. */
+  .cr-module-tete::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(85% 120% at 0% 0%, hsl(var(--rouge-profond) / 0.6), transparent 72%);
+    transition: opacity 0.9s var(--ease-crimson);
+  }
+  .cr-module[data-eteint] .cr-module-tete::before {
+    opacity: 0;
+  }
+  .cr-module-titre {
+    margin-top: 1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 2.75vw, 2.625rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    text-shadow: var(--lueur);
+  }
+  .cr-module-corps {
+    justify-content: center;
+  }
+  .cr-module-corps > .cr-module-titre {
+    margin-top: 0;
+  }
+
+  .cr-module[data-ton="vif"] > .cr-module-tete,
+  .cr-chiffres {
+    --foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 100%;
+    --primary: 42 19% 92%;
+    --primary-foreground: 0 0% 7%;
+    --ring: 0 0% 100%;
+    background: linear-gradient(165deg, #4a0704, #2a0302);
+    color: #fff;
+  }
+  .cr-module[data-ton="vif"] > .cr-module-tete::before {
+    background: linear-gradient(160deg, #ab140b, #94100a 48%, #630805);
+  }
+  .cr-module[data-ton="vif"] > .cr-module-tete .cr-encours::before {
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.22);
+  }
+  .cr-module[data-ton="vif"] > .cr-module-tete .cr-etiquette {
+    border-color: rgb(255 255 255 / 0.5);
+    color: #fff;
+  }
+
+  /* Le circuit */
+  .cr-circuit {
+    --trait: rgb(255 255 255 / 0.12);
+    position: absolute;
+    --w: 14rem;
+    /* La puce est centrée sur le coin : on n'en voit qu'un quart, loin du texte. */
+    right: calc(var(--w) * -0.43);
+    top: calc(var(--w) * -0.348);
+    z-index: -1;
+    width: var(--w);
+    fill: none;
+    stroke: var(--trait);
+    stroke-width: 1.6;
+    pointer-events: none;
+  }
+  .cr-module[data-ton="vif"] .cr-circuit {
+    --trait: rgb(255 255 255 / 0.22);
+  }
+  .cr-circuit circle {
+    fill: var(--trait);
+    stroke: none;
+  }
+  .cr-puce > path {
+    stroke-width: 5;
+  }
+  .cr-puce-corps {
+    fill: #141212;
+  }
+  .cr-module[data-ton="vif"] .cr-puce-corps {
+    fill: #330302;
+  }
+  .cr-puce-coeur {
+    stroke: none;
+    transition: opacity 1.2s 0.3s;
+  }
+  .cr-module[data-eteint] .cr-puce-coeur {
+    opacity: 0;
+  }
+  .cr-impulsion {
+    stroke: #ff9d8c;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 9 200;
+    stroke-dashoffset: 10;
+  }
+  .cr-bus .cr-module:not([data-eteint]) .cr-impulsion {
+    animation: cr-impulsion 1.7s 0.15s cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  @keyframes cr-impulsion {
+    to {
+      stroke-dashoffset: -110;
+    }
+  }
+  @keyframes cr-impulsion-survol {
+    to {
+      stroke-dashoffset: -110;
+    }
+  }
+
+  /* D'un seul tenant : la puce a la place de se montrer. */
+  .cr-module-plein > .cr-module-tete {
+    border-radius: var(--r);
+    padding-block: clamp(2rem, 3.6vw, 3.25rem);
+  }
+  .cr-module-enonce {
+    max-width: 30rem;
+    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* Le contenu */
+  .cr-module-points {
+    width: 100%;
+    max-width: 66ch;
+  }
+  .cr-module-points > li {
+    position: relative;
+    padding: 0.8125rem 0 0.8125rem 2rem;
+    text-wrap: pretty;
+  }
+  .cr-module-points > li:first-child {
+    padding-top: 0;
+  }
+  .cr-module-points > li:last-child {
+    padding-bottom: 0;
+  }
+  .cr-module-points > li + li {
+    border-top: 1px solid hsl(var(--foreground) / 0.12);
+  }
+  /* Une pastille de soudure et son amorce de piste. */
+  .cr-module-points > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    margin-top: 0.78em;
+    width: 1rem;
+    height: 2px;
+    border-radius: 1px;
+    background: hsl(var(--rouge));
+  }
+  .cr-module-phrase {
+    font-family: var(--font-serif);
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .cr-module-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.625rem;
+  }
+  .cr-module .cr-etiquette {
+    font-size: 0.9375rem;
+    padding: 0.4375rem 0.8125rem;
+  }
+  .cr-module-acquis {
+    display: grid;
+    width: 100%;
+    gap: 1rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+  .cr-module-visuel {
+    min-height: 11rem;
+    overflow: hidden;
+    border-radius: 0 0 var(--r) var(--r);
     background: #111;
   }
 
+  /* Les chiffres : un seul afficheur, trois cadrans. */
+  .cr-chiffres {
+    background: radial-gradient(70% 150% at 50% 0%, #ab140b, #8a0f09 45%, #4e0604);
+  }
+  .cr-chiffres > div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 2.5rem 1.25rem;
+    text-align: center;
+  }
+  .cr-chiffres > div + div {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .cr-chiffres .type-chiffre {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    text-shadow: 0 0 26px rgb(255 190 175 / 0.5);
+  }
+
+  /* Les étapes : trois pastilles sur une même piste. */
+  .cr-etapes {
+    gap: 1.75rem;
+    list-style: none;
+  }
+  .cr-etapes > li {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .cr-etapes > li::before,
+  .cr-etapes > li::after {
+    content: "";
+    position: absolute;
+    background: hsl(var(--rouge));
+  }
+  .cr-etapes > li::before {
+    left: 0;
+    top: 0.75rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px hsl(var(--rouge) / 0.25);
+  }
+  .cr-etapes > li:not(:last-child)::after {
+    left: 5.5px;
+    top: 1.5rem;
+    bottom: -2.5rem;
+    width: 2px;
+  }
+
+  /* Le bus : la piste, le signal qui descend, une dérivation par module. */
+  .cr-bus {
+    --rail: clamp(1.625rem, 5.2vw, 4.75rem);
+    --noeud: clamp(2rem, 3.4vw, 3.125rem);
+    position: relative;
+    padding-left: var(--rail);
+  }
+  .cr-bus-fil {
+    position: absolute;
+    left: 6px;
+    top: var(--noeud);
+    bottom: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: hsl(var(--foreground) / 0.2);
+  }
+  /* La piste se perd dans le fond au lieu de s'arrêter net. */
+  .cr-bus-fil::after {
+    content: "";
+    position: absolute;
+    inset: auto -2px 0;
+    height: 7rem;
+    background: linear-gradient(transparent, hsl(var(--background)) 90%);
+  }
+  .cr-bus-signal {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: hsl(var(--rouge));
+    transform-origin: 50% 0;
+  }
+  .cr-bus-pointe {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 64px;
+    height: 64px;
+    margin: -32px;
+    opacity: 0;
+    background: radial-gradient(closest-side, #fff 0 7%, hsl(var(--rouge) / 0.75) 12%, hsl(var(--rouge) / 0.2) 48%, transparent);
+  }
+  .cr-bus .cr-module::before,
+  .cr-bus .cr-module::after {
+    content: "";
+    position: absolute;
+    top: var(--noeud);
+    background: hsl(var(--rouge));
+    transition: background-color 0.5s, box-shadow 0.5s;
+  }
+  .cr-bus .cr-module::before {
+    left: calc(8px - var(--rail));
+    width: calc(var(--rail) - 8px);
+    height: 3px;
+    margin-top: -1.5px;
+  }
+  .cr-bus .cr-module::after {
+    left: calc(7.5px - var(--rail));
+    width: 15px;
+    height: 15px;
+    margin: -7.5px;
+    border: 3px solid hsl(var(--background));
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.5px hsl(var(--rouge)), 0 0 18px 3px hsl(var(--rouge) / 0.6);
+  }
+  .cr-bus .cr-module[data-eteint]::before,
+  .cr-bus .cr-module[data-eteint]::after {
+    background: color-mix(in srgb, hsl(var(--foreground)) 24%, hsl(var(--background)));
+  }
+  .cr-bus .cr-module[data-eteint]::after {
+    box-shadow: 0 0 0 2.5px color-mix(in srgb, hsl(var(--foreground)) 24%, hsl(var(--background))), 0 0 0 0 transparent;
+  }
+
+  @media (max-width: 859px) {
+    .cr-circuit {
+      --w: 12.5rem;
+    }
+    .cr-module .cr-btn {
+      padding-block: 0.625rem;
+      white-space: normal;
+      text-align: left;
+    }
+    .cr-module-points > li {
+      padding-left: 1.375rem;
+    }
+    .cr-module-points > li::before {
+      width: 0.625rem;
+    }
+    .cr-bus .cr-module :is(.cr-module-tete, .cr-module-corps) {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .cr-chiffres {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cr-chiffres > div + div {
+      border-top: 0;
+      border-left: 1px solid rgb(255 255 255 / 0.2);
+    }
+  }
+
   @media (min-width: 860px) {
-    .cr-ligne {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr) minmax(0, 0.6fr);
-      gap: 2.5rem;
-      padding-block: 2.75rem;
+    .cr-module:not(.cr-module-plein, .cr-chiffres) {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
     }
-    .cr-ligne-image {
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, min(23.75rem, 26.5vw));
+    .cr-module:not(.cr-module-plein) > .cr-module-tete {
+      border-radius: var(--r) 0 0 var(--r);
     }
-    /* Place aux intitulés de modules, qui tiennent alors sur une ligne. */
-    #parcours .cr-ample .cr-ligne {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr);
+    .cr-module-date.cr-module-date {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+    .cr-module-bref.cr-module-bref {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+    .cr-module-bref .cr-circuit {
+      --w: 8rem;
+    }
+    .cr-module-date > .cr-module-tete {
+      justify-content: center;
+    }
+    .cr-module-plein > .cr-module-tete > :not(.cr-circuit, .cr-btn) {
+      max-width: 54%;
+    }
+    /* À côté d'une liste, la tête est haute : le circuit y descend et grandit. */
+    .cr-module:has(> .cr-module-corps > .cr-module-points) .cr-circuit {
+      --w: 25rem;
+      top: auto;
+      bottom: calc(var(--w) * -0.348);
+    }
+    .cr-module-plein .cr-circuit {
+      right: 0;
+      top: 50%;
+      width: 44%;
+      transform: translateY(-50%);
+    }
+    .cr-module-image.cr-module-image {
+      grid-template-columns: minmax(0, 1fr) 34%;
+    }
+    .cr-module-acquis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 1100px) {
+      .cr-module-acquis[data-n="3"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 1.75rem;
+      }
+    }
+    .cr-module-visuel {
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    /* Une image à droite, une à gauche. */
+    .cr-module-image.cr-module-image:nth-child(even) {
+      grid-template-columns: 34% minmax(0, 1fr);
+    }
+    .cr-module-image:nth-child(even) > .cr-module-visuel {
+      order: -1;
+      border-radius: var(--r) 0 0 var(--r);
+    }
+    .cr-etapes {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+    }
+    .cr-etapes > li {
+      flex: 1;
+      padding: 2.25rem 1.5rem 0 0;
+    }
+    .cr-etapes > li::before {
+      top: 0;
+      left: 5px;
+    }
+    .cr-etapes > li:not(:last-child)::after {
+      left: 1rem;
+      right: -5px;
+      top: 5.5px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
     }
   }
 
@@ -777,15 +1190,11 @@
   .cr-ample .type-lead {
     font-size: clamp(1.1875rem, 1.55vw, 1.4375rem);
   }
-  .cr-ample .type-heading {
-    font-size: clamp(1.75rem, 2.5vw, 2.375rem);
-  }
-  .cr-ample .cr-ligne .type-data {
+  .cr-ample .cr-module .type-data {
     font-size: 1.0625rem !important; /* passe devant la classe utilitaire de Periode */
   }
-  .cr-ample .cr-etiquette {
+  .cr-ample .cr-module .cr-etiquette {
     font-size: 1rem;
-    padding: 0.4375rem 0.875rem;
   }
 
   /* Repli d'un emplacement 3D sans image : l'objet dans la lumière rouge. */
@@ -1178,10 +1587,16 @@
     .cr-btn-creux:hover:not(:disabled) {
       background: rgb(0 0 0 / 0.5);
     }
-    .cr-ligne:hover h3 {
-      text-shadow: 0 0 18px rgb(255 255 255 / 0.85);
+    .cr-module:hover {
+      transform: translateY(-4px);
     }
-    :is(.cr-ligne, .cr-projet[data-place="centre"]):hover .cr-repli svg {
+    .cr-module:hover .cr-module-tete .cr-impulsion {
+      animation: cr-impulsion-survol 1.9s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+    }
+    .cr-module[data-ton="vif"] > .cr-module-tete .cr-btn:hover {
+      background: #fff;
+    }
+    :is(.cr-module, .cr-projet[data-place="centre"]):hover .cr-repli svg {
       transform: scale(1.08);
     }
     .cr-tuile:hover {

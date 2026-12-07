@@ -51,6 +51,17 @@ Le choix est gardé dans le navigateur ; le noir reste le mode par défaut.
   s'incline et accroche la lumière. L'effet porte sur `.cr-panneau-corps` ; `.cr-panneau`
   est réservé au défilement. Ne jamais écrire les deux sur le même élément.
 
+## Modules
+
+Tout texte qui n'est ni sur fiche ni à côté d'une image est posé dans un module (`.cr-module`,
+`components/module.tsx`) : une tête, où se dessine un circuit, et un corps.
+
+- **Rouge (`data-ton="vif"`) : en cours.** Noir (gris en mode blanc) : passé. Hors du parcours, le
+  rouge sert d'accent.
+- Le **Bus** relie les modules d'une chronologie. Le signal descend avec le défilement et met sous
+  tension chaque module atteint (`data-eteint` retiré). Mouvement réduit : tout est allumé.
+- Le circuit ne passe jamais sous le texte. Les impulsions ne courent qu'à l'allumage et au survol.
+
 ## Emplacements 3D
 
 `content/modeles.ts` déclare les emplacements, `components/slot-3d.tsx` les affiche.

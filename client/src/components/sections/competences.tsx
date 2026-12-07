@@ -1,3 +1,4 @@
+import { Circuit } from "@/components/module";
 import { Tete } from "@/components/scene";
 import { Slot3D } from "@/components/slot-3d";
 import { academicProjects, skillGroups, softSkills } from "@/content/profile";
@@ -15,31 +16,38 @@ export function Competences() {
           lead="Des acquis de BUT, complétés par ce que j'explore de mon côté et par ce que j'apprends en entreprise. Ni plus, ni moins."
         />
 
-        <div className="cr-lignes">
+        <div className="cr-modules">
           {skillGroups.map((g) => (
-            <article key={g.label} className="cr-ligne cr-ligne-image">
-              <h3 className="type-heading">{g.label}</h3>
-              <dl className="space-y-3">
-                {g.skills.map((s) => (
-                  <div key={s.name}>
-                    <dt className="font-medium">{s.name}</dt>
-                    <dd className="text-muted-foreground">{s.desc}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="cr-ligne-visuel">
+            <article key={g.label} className="cr-module cr-module-image">
+              <div className="cr-module-corps">
+                <h3 className="cr-module-titre">{g.label}</h3>
+                <dl className="cr-module-acquis" data-n={g.skills.length}>
+                  {g.skills.map((s) => (
+                    <div key={s.name}>
+                      <dt className="font-medium">{s.name}</dt>
+                      <dd className="text-muted-foreground">{s.desc}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="cr-module-visuel">
                 <Slot3D nom={`competence-${cle(g.label)}`} repli={<g.icon strokeWidth={1} />} />
               </div>
             </article>
           ))}
 
-          <div className="cr-ligne">
-            <h3 className="type-heading">Savoir-être</h3>
-            <ul className="flex flex-wrap content-start gap-2 min-[860px]:col-span-2">
-              {softSkills.map((s) => (
-                <li key={s} className="cr-etiquette">{s}</li>
-              ))}
-            </ul>
+          <div className="cr-module cr-module-bref" data-ton="vif">
+            <div className="cr-module-tete justify-center">
+              <Circuit />
+              <h3 className="cr-module-titre !mt-0">Savoir-être</h3>
+            </div>
+            <div className="cr-module-corps">
+              <ul className="cr-module-tags !mt-0">
+                {softSkills.map((s) => (
+                  <li key={s} className="cr-etiquette">{s}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   borne, ecartBoucle, melange, Roule, segment, sortie, useMedia, useScene,
 } from "@/components/scene";
+import { Circuit } from "@/components/module";
 import { ProjectDossier, ProjectMedia } from "@/components/project-dossier";
 import { academicProjects, personalProjects, type Project } from "@/content/profile";
 
@@ -228,18 +229,17 @@ function Etapes() {
   const projet = academicProjects.find((p) => p.slug === "carte-stm32");
   if (!projet) return null;
   return (
-    <div className="mt-20">
-      <h3 className="type-heading">De la soudure à la validation</h3>
-      <p className="mt-2 text-muted-foreground">Les trois étapes de la carte STM32, dans l'ordre où elles se font.</p>
-      <ol className="mt-9 grid gap-8 md:grid-cols-3 md:gap-0">
+    <div className="cr-module cr-module-etapes mt-20" data-ton="vif">
+      <div className="cr-module-tete">
+        <Circuit />
+        <h3 className="cr-module-titre !mt-0">De la soudure à la validation</h3>
+        <p className="mt-3 text-muted-foreground">Les trois étapes de la carte STM32, dans l'ordre où elles se font.</p>
+      </div>
+      <ol className="cr-module-corps cr-etapes">
         {projet.highlights.map((h, i) => (
-          <li key={h} className="relative border-l pl-6 md:border-l-0 md:border-t md:pl-0 md:pr-10 md:pt-7">
-            <span
-              className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-rouge md:-top-[5px] md:left-0"
-              aria-hidden="true"
-            />
-            <span className="type-chiffre !text-[2.25rem]">{i + 1}</span>
-            <p className="mt-2 max-w-[32ch] text-pretty">{h}</p>
+          <li key={h}>
+            <span className="type-chiffre !text-[2.5rem]">{i + 1}</span>
+            <p className="mt-2 text-pretty">{h}</p>
           </li>
         ))}
       </ol>

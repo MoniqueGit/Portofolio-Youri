@@ -120,10 +120,11 @@ export function Tete({ titre, lead }: { titre: string; lead?: string }) {
 }
 
 /** « Depuis 2026 » est la seule chose à lire pour savoir si c'est en cours. */
+export const enCours = (periode: string) => periode.trimStart().startsWith("Depuis");
+
 export function Periode({ children, ton }: { children: string; ton?: boolean }) {
-  const enCours = children.trimStart().startsWith("Depuis");
   return (
-    <span className={`type-data text-[0.9375rem] ${enCours ? "cr-encours" : ton ? "" : "text-muted-foreground"} ${ton ? "!text-current" : ""}`}>
+    <span className={`type-data text-[0.9375rem] ${enCours(children) ? "cr-encours" : ton ? "" : "text-muted-foreground"} ${ton ? "!text-current" : ""}`}>
       {children}
     </span>
   );

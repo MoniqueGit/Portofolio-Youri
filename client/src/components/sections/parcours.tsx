@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { Periode, Roule, Tete } from "@/components/scene";
+import { Bus, Circuit } from "@/components/module";
+import { enCours, Periode, Roule, Tete } from "@/components/scene";
 import { education, engagement, experiences } from "@/content/profile";
 
 type Ligne = {
@@ -12,40 +13,59 @@ type Ligne = {
   lien?: string;
 };
 
-function Lignes({ lignes }: { lignes: Ligne[] }) {
+/** Les deux-points ne passent pas seuls à la ligne. */
+const insecable = (s: string) => s.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+
+function Etiquettes({ tags }: { tags: readonly string[] }) {
+  if (!tags.length) return null;
   return (
-    <div className="cr-lignes">
-      {lignes.map((l) => (
-        <article key={l.titre + l.lieu} className="cr-ligne">
-          <div>
-            <Periode>{l.periode}</Periode>
-            <h3 className="type-heading mt-3">{l.titre}</h3>
-            <p className="mt-2 text-muted-foreground">{l.lieu}</p>
-          </div>
-
-          <div>
-            {l.points.length > 0 && (
-              <ul className="max-w-[62ch] space-y-2.5">
-                {l.points.map((p) => (
-                  <li key={p} className="text-pretty">{p}</li>
-                ))}
-              </ul>
-            )}
-            {l.href && (
-              <Link href={l.href} className="inline-flex min-h-11 items-center border-b border-foreground/50 font-medium">
-                <Roule>{l.lien}</Roule>
-              </Link>
-            )}
-          </div>
-
-          <ul className="flex flex-wrap content-start gap-2">
-            {l.tags.map((t) => (
-              <li key={t} className="cr-etiquette">{t}</li>
-            ))}
-          </ul>
-        </article>
+    <ul className="cr-module-tags">
+      {tags.map((t) => (
+        <li key={t} className="cr-etiquette">{t}</li>
       ))}
-    </div>
+    </ul>
+  );
+}
+
+/** Rouge : en cours. Noir : passé. Sans détail à lister, le module est d'un seul tenant. */
+function Modules({ lignes }: { lignes: Ligne[] }) {
+  return (
+    <Bus>
+      {lignes.map((l) => {
+        const plein = l.points.length === 0;
+        return (
+          <article
+            key={l.titre + l.lieu}
+            className={`cr-module ${plein ? "cr-module-plein" : ""}`}
+            data-ton={enCours(l.periode) ? "vif" : undefined}
+          >
+            <div className="cr-module-tete">
+              <Circuit />
+              <Periode>{l.periode}</Periode>
+              <h3 className="cr-module-titre">{l.titre}</h3>
+              <p className="mt-2.5 text-muted-foreground">{insecable(l.lieu)}</p>
+              {l.href && (
+                <Link href={l.href} className="cr-btn mt-7">
+                  <Roule>{l.lien}</Roule>
+                </Link>
+              )}
+              {plein && <Etiquettes tags={l.tags} />}
+            </div>
+
+            {!plein && (
+              <div className="cr-module-corps">
+                <ul className={l.points.length > 1 ? "cr-module-points" : "cr-module-phrase"}>
+                  {l.points.map((p) => (
+                    <li key={p}>{insecable(p)}</li>
+                  ))}
+                </ul>
+                <Etiquettes tags={l.tags} />
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </Bus>
   );
 }
 
@@ -82,11 +102,11 @@ export function Parcours() {
           titre="Expériences"
           lead="Des environnements très différents, un même fil conducteur : faire ce qui est demandé, correctement, avec l'équipe."
         />
-        <Lignes lignes={[poste, reserve, ...autres]} />
+        <Modules lignes={[poste, reserve, ...autres]} />
 
         <div className="cr-ample mt-[clamp(5rem,9vw,8rem)]">
           <Tete titre="Formation" />
-          <Lignes lignes={formation} />
+          <Modules lignes={formation} />
         </div>
       </div>
     </section>
