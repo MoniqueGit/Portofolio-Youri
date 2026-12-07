@@ -34,7 +34,7 @@ Le choix est gardé dans le navigateur ; le noir reste le mode par défaut.
 ## Typographie
 
 - **STIX Two Text** (400, romain et italique) : titres, chiffres, nom de marque.
-- **Geist** : tout le reste. Corps 17 px, interligne 1,6.
+- **Geist** : tout le reste. Corps 17 px, interligne 1,6. Formation et Compétences (`.cr-ample`) : 18 à 21 px.
 - Le premier mot d'un titre de section passe en italique : c'est la signature de la template.
 - Polices auto-hébergées par Fontsource. Celles de la template ne contiennent **aucun accent**.
 
