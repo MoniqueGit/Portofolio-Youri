@@ -302,8 +302,7 @@ export type Project = {
   /**
    * Année du BUT pendant laquelle le projet a été mené. Sert à regrouper les
    * projets dans la section Projets.
-   * ⚠ Les trois projets académiques sont datés de BUT 1 par déduction (Youri
-   * est entré en BUT en 2025 et est en BUT 2 en 2026) : À CONFIRMER PAR LUI.
+   * Les trois projets académiques sont de BUT 1 (confirmé par Youri le 07/12/2026).
    */
   annee?: 1 | 2 | 3;
   /**

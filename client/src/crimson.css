@@ -1196,25 +1196,29 @@
     }
     .cr-mention {
       top: 4.875rem;
-      right: 1.25rem;
-      left: 1.25rem;
-      padding-inline: 0.5rem;
+      right: auto;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 2.5rem);
+      padding-inline: 0.75rem;
       font-size: 0.8125rem;
+      text-wrap: balance;
+      translate: -50% 0;
     }
     .cr-hero {
       min-height: 45rem;
       padding: 0.75rem;
     }
     .cr-hero-texte {
-      padding-top: 9rem;
+      padding: 8rem 1.5rem 5rem;
     }
     .cr-main-gauche {
       top: 7rem;
       width: min(54cqw, 24rem);
     }
     .cr-main-droite {
-      bottom: 3rem;
-      width: min(70cqw, 27rem);
+      bottom: 2.5rem;
+      width: min(60cqw, 27rem);
     }
     .cr-hero-texte p {
       max-width: 30rem;
@@ -1251,6 +1255,9 @@
 }
 /* Très petit écran : le CV reste proposé en ouverture et en fin de page. */
 @media (max-width: 349px) {
+  .cr-hero {
+    min-height: 52rem;
+  }
   .cr-nav-fin:has(.cr-burger) > .cr-btn {
     display: none;
   }

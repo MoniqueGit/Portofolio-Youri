@@ -60,7 +60,9 @@
   - `client/src/components/scene.tsx` — défilement (`useScene`), titres, libellés
   - `client/src/components/slot-3d.tsx`, `scene-3d.tsx` — affichage des modèles 3D
   - `client/src/components/project-dossier.tsx` — fenêtre d'un dossier de projet
-  - `client/src/index.css` — jetons et portée `.fiche` ; `client/src/crimson.css` — scènes
+  - `client/src/index.css` — jetons et portée `.fiche` ; `client/src/crimson.css` — scènes ;
+    `client/src/clair.css` — mode blanc
+  - `client/src/lib/theme.ts`, `components/bouton-theme.tsx` — bascule noir / blanc
 
 ## Design — DA « Crimson »
 > Quatrième direction du site, adoptée le 07/12/2026 à la demande explicite de Youri. Elle
@@ -72,7 +74,9 @@ L'essentiel :
 - Jamais de texte rouge sur noir. Texte courant à 7:1 minimum, rien sous 13 px : le site
   est vidéoprojeté devant un jury (contrainte explicite de Youri).
 - STIX Two Text pour les titres, Geist pour le reste, auto-hébergées.
-- Les mains robotiques du hero sont celles de l'image fournie par Youri : ne pas les changer.
+- Les mains robotiques du hero ont été créées par Youri (avec ChatGPT) : ne pas les changer.
+- **Deux modes.** Le noir est celui par défaut ; le blanc (`data-theme="clair"`) est un bouton
+  demandé par Youri pour une enseignante. Toute évolution visuelle se vérifie dans les deux.
 - Un seul effet au pointeur conservé : l'aimantation des boutons (`useAimant`). Réticule,
   halo et inclinaison ont été retirés à sa demande.
 - Le point rouge « en cours » se déduit de `period.startsWith("Depuis")` : rien à saisir.
@@ -123,9 +127,8 @@ site de renuméroter un référentiel officiel.
 
 ### Projets : année, compétences et pièces de dossier
 Trois champs ajoutés au type `Project` le 28/09/2026 :
-- `annee` (1 | 2 | 3) — regroupe les projets dans la section Projets. ⚠ Les trois
-  projets académiques sont datés **BUT 1 par déduction** (entrée en BUT en 2025,
-  BUT 2 en 2026) : À CONFIRMER PAR YOURI.
+- `annee` (1 | 2 | 3) — regroupe les projets dans la section Projets. Les trois
+  projets académiques sont de **BUT 1** (confirmé par Youri le 07/12/2026).
 - `acs` — codes du référentiel travaillés. ⚠ **PROPOSITION** déduite des descriptions
   que Youri a lui-même écrites, pas une validation. La page l'écrit noir sur blanc :
   « rapprochement proposé …, à valider avec l'enseignant ». Un site ne valide pas une

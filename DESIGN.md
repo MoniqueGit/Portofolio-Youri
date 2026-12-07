@@ -20,6 +20,17 @@ L'ivoire `#eae7e0` porte le texte et les boutons.
 - `.fiche` redéfinit les jetons dans sa portée : un composant n'a pas à savoir sur quelle
   matière il est posé.
 
+## Mode blanc
+
+Un bouton de la navigation passe le site en blanc, et une mention en haut de page l'annonce.
+Le choix est gardé dans le navigateur ; le noir reste le mode par défaut.
+
+- Jetons sous `[data-theme="clair"]` dans `index.css` ; scènes reprises dans `clair.css`.
+  **Le mode noir n'en dépend pas** : une règle de `clair.css` ne peut pas l'abîmer.
+- Noir sur blanc pour lire. Les images rouges restent, mais **à côté du texte**, plus dessous.
+- Le rouge profond `#a3110b` prend la place de l'ivoire sur les boutons.
+- Le script en tête de `index.html` pose le mode avant l'affichage, pour éviter un éclair noir.
+
 ## Typographie
 
 - **STIX Two Text** (400, romain et italique) : titres, chiffres, nom de marque.
@@ -35,6 +46,10 @@ L'ivoire `#eae7e0` porte le texte et les boutons.
 - **Au défilement, on n'écrit que `transform` et `opacity`.** Ni flou, ni masque, ni largeur.
 - Mouvement réduit, écran bas ou téléphone : les scènes se déplient, tout est visible d'emblée.
 - Pas de défilement automatique. Les boutons principaux sont aimantés (`useAimant`).
+
+- **Survol des trois engagements** : une fois séparés, le panneau sous la souris se soulève,
+  s'incline et accroche la lumière. L'effet porte sur `.cr-panneau-corps` ; `.cr-panneau`
+  est réservé au défilement. Ne jamais écrire les deux sur le même élément.
 
 ## Emplacements 3D
 

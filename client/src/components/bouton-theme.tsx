@@ -18,8 +18,13 @@ export function BoutonTheme() {
 export function MentionTheme() {
   const { clair, basculer } = useTheme();
   if (clair) return null;
+  // La mention disparaît au clic : le focus passe au bouton qui permet de revenir.
+  const passerEnBlanc = () => {
+    document.querySelector<HTMLElement>(".cr-theme")?.focus({ preventScroll: true });
+    basculer();
+  };
   return (
-    <button type="button" className="cr-mention" onClick={basculer}>
+    <button type="button" className="cr-mention" onClick={passerEnBlanc}>
       Si vous avez du mal à lire, <span>mettez le site en blanc</span>.
     </button>
   );

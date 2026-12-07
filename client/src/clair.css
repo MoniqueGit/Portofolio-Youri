@@ -203,6 +203,13 @@
       .cr-ouverture-carte {
         padding-top: 6.5rem;
       }
+      .cr-fin-carte {
+        min-height: 0;
+      }
+      .cr-fin-visuel {
+        flex: none;
+        aspect-ratio: 1583 / 993;
+      }
       .cr-pied {
         padding-inline: 1.125rem;
       }
