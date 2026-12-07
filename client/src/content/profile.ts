@@ -22,7 +22,7 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/youri-fg",
   location: "Prades-Le-Lez (34730)",
   cvFile: "cv-youri-figuie.pdf",
-  photo: "photo-profil.jpg",
+  photo: "photo-profil.webp",
 } as const;
 
 /** Bandeau de caractéristiques sous le hero — lecture en 3 secondes. */

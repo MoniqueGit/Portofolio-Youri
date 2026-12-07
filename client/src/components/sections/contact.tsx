@@ -41,7 +41,7 @@ function Identite() {
     <div className="cr-carte !w-full max-w-[25rem]">
       <div className="cr-avatar !w-32">
         <img
-          src={`${b}photo-profil.webp`}
+          src={`${b}${profile.photo}`}
           alt={`Portrait de ${profile.firstName} ${profile.lastName}`}
           width={520}
           height={578}
