@@ -194,7 +194,7 @@
     height: 60px;
     padding: 0 0.5rem 0 1.375rem;
     border-radius: 12px;
-    background: rgb(20 20 20 / 0.95);
+    background: #141414;
     border-color: rgb(255 255 255 / 0.12);
     box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
   }
@@ -576,7 +576,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      overflow: hidden;
+      overflow: clip;
       padding: clamp(5.5rem, 13vh, 8rem) 2rem 3rem;
     }
     .cr-trip-cartes {
@@ -677,9 +677,10 @@
   .cr-projets {
     position: relative;
   }
+  /* `clip` et non `hidden` : le focus clavier ferait défiler la scène. */
   .cr-projets-scene {
     padding: 6rem 0 2rem;
-    overflow: hidden;
+    overflow: clip;
   }
   .cr-projets-tete {
     text-align: center;
@@ -752,7 +753,7 @@
 
   @media (min-width: 860px) {
     .cr-rail {
-      --w: min(36rem, 56vw, max(20rem, calc((100vh - 31rem) * 1.757)));
+      --w: min(44rem, 56vw, max(20rem, calc((100vh - 31rem) * 1.757)));
       display: block;
       position: relative;
       width: var(--w);
@@ -891,6 +892,46 @@
   }
 
   /* ── Carte de fin ──────────────────────────────────────────────────────── */
+
+  /* Carte d'ouverture d'une page secondaire. */
+  .cr-ouverture {
+    padding: 2rem;
+  }
+  .cr-ouverture-carte {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    min-height: max(34rem, calc(100svh - 4rem));
+    padding: 6.5rem clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 4.5vw, 4rem);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #3a0302;
+    color: #ffe9e6;
+  }
+  .cr-ouverture-centre {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+  }
+  .cr-ouverture-carte > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cr-ouverture-carte::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(40 0 0 / 0.62), rgb(40 0 0 / 0.45) 22%, rgb(30 0 0 / 0.8) 52%, rgb(22 0 0 / 0.9));
+  }
 
   .cr-fin {
     padding: 0 2rem 2rem;
@@ -1059,6 +1100,12 @@
     }
     .cr-hero-pied > :not(.cr-defile) {
       display: none;
+    }
+    .cr-ouverture {
+      padding: 0.75rem;
+    }
+    .cr-ouverture-carte {
+      min-height: calc(100svh - 1.5rem);
     }
     .cr-fin {
       padding: 0 0.75rem 0.75rem;

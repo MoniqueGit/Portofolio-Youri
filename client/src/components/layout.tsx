@@ -138,7 +138,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 /** Carte de fin : dernière invitation, puis pied de page. */
-function Fin() {
+export function Fin() {
   const [chemin] = useLocation();
   return (
     <footer className="cr-fin">

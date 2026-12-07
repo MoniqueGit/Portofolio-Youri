@@ -1,0 +1,107 @@
+import { Tete } from "@/components/scene";
+import { Slot3D } from "@/components/slot-3d";
+import { academicProjects, skillGroups, softSkills } from "@/content/profile";
+import { diplome, parcours, referentiel } from "@/content/competences";
+
+/** « Électronique » → « electronique », pour retrouver l'emplacement 3D. */
+const cle = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+export function Competences() {
+  return (
+    <section id="competences" className="cr-section">
+      <div className="cr-cadre">
+        <Tete
+          titre="Ce que je sais faire aujourd'hui."
+          lead="Des acquis de BUT, complétés par ce que j'explore de mon côté et par ce que j'apprends en entreprise. Ni plus, ni moins."
+        />
+
+        <div className="cr-lignes">
+          {skillGroups.map((g) => (
+            <article key={g.label} className="cr-ligne cr-ligne-image">
+              <h3 className="type-heading">{g.label}</h3>
+              <dl className="space-y-3">
+                {g.skills.map((s) => (
+                  <div key={s.name}>
+                    <dt className="font-medium">{s.name}</dt>
+                    <dd className="text-muted-foreground">{s.desc}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="cr-ligne-visuel">
+                <Slot3D nom={`competence-${cle(g.label)}`} repli={<g.icon strokeWidth={1} />} />
+              </div>
+            </article>
+          ))}
+
+          <div className="cr-ligne">
+            <h3 className="type-heading">Savoir-être</h3>
+            <ul className="flex flex-wrap content-start gap-2 min-[860px]:col-span-2">
+              {softSkills.map((s) => (
+                <li key={s} className="cr-etiquette">{s}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <Referentiel />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Le référentiel officiel, sur fiche argentée : il doit pouvoir être projeté et
+ * lu d'emblée. Un apprentissage critique est « travaillé en projet », jamais
+ * « validé » : c'est l'enseignant qui valide.
+ */
+function Referentiel() {
+  const travailles = new Set(academicProjects.flatMap((p) => p.acs ?? []));
+
+  return (
+    <div className="mt-[clamp(5rem,9vw,8rem)]">
+      <Tete
+        titre="Le référentiel du diplôme."
+        lead={`${diplome}, parcours ${parcours}. Quatre compétences, déclinées en apprentissages critiques sur les trois années. Sur fond rouge, ceux que mes projets ont déjà fait travailler.`}
+      />
+
+      <div className="mt-12 grid gap-4">
+        {referentiel.map((c) => (
+          <section key={c.cle} className="fiche rounded-[10px] p-6 sm:p-9">
+            <h3 className="type-title !text-[clamp(1.75rem,2.6vw,2.375rem)]">{c.nom}</h3>
+            <p className="mt-1.5 text-muted-foreground">{c.intitule}</p>
+
+            <div className={`mt-7 grid gap-7 lg:gap-9 ${c.annees.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+              {c.annees.map((a) => (
+                <div key={a.annee} className="border-t pt-4">
+                  <h4 className="font-semibold">BUT {a.annee}</h4>
+                  <ul className="mt-3 space-y-3">
+                    {a.acs.map((ac, i) => {
+                      const fait = travailles.has(ac.code);
+                      return (
+                        <li key={ac.code + i} className="text-[1rem] leading-snug">
+                          <span
+                            className={`type-data mr-2 inline-block text-[0.875rem] font-semibold ${
+                              fait ? "rounded bg-rouge-profond px-1.5 py-0.5 text-white" : "text-muted-foreground"
+                            }`}
+                          >
+                            {ac.code}
+                            {fait && <span className="sr-only"> (travaillé en projet)</span>}
+                          </span>
+                          {ac.libelle}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <p className="mt-6 text-[0.9375rem] text-muted-foreground">
+        Source : référentiel de compétences du BUT GEII, parcours {parcours}.
+      </p>
+    </div>
+  );
+}

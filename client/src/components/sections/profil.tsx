@@ -178,13 +178,23 @@ function Triptyque() {
     },
   );
 
+  /* Le lien est au dos d'un panneau : au clavier, on va là où il est retourné. */
+  const reveler = () => {
+    const el = section.current;
+    if (!epingle || !el) return;
+    const { top, height } = el.getBoundingClientRect();
+    if (-top / (height - window.innerHeight) < 0.6) {
+      window.scrollTo({ top: window.scrollY + top + (height - window.innerHeight) * 0.9, behavior: "instant" });
+    }
+  };
+
   return (
     <div ref={section} className="cr-triptyque">
       <div className="cr-trip-scene">
         <h2 className="type-title text-center">
           <TitreItalique>Trois engagements, menés en même temps</TitreItalique>
         </h2>
-        <div ref={cartes} className="cr-trip-cartes">
+        <div ref={cartes} className="cr-trip-cartes" onFocusCapture={reveler}>
           {ENGAGEMENTS.map((e, i) => (
             <div key={e.titre} className="cr-panneau">
               <div
