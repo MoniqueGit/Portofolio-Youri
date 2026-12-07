@@ -761,8 +761,31 @@
       padding-block: 2.75rem;
     }
     .cr-ligne-image {
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, 23.75rem);
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, min(23.75rem, 26.5vw));
     }
+    /* Place aux intitulés de modules, qui tiennent alors sur une ligne. */
+    #parcours .cr-ample .cr-ligne {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.85fr);
+    }
+  }
+
+  /* Formation et compétences : un cran au-dessus, pour être lues de loin. */
+  .cr-ample {
+    font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+    line-height: 1.5;
+  }
+  .cr-ample .type-lead {
+    font-size: clamp(1.1875rem, 1.55vw, 1.4375rem);
+  }
+  .cr-ample .type-heading {
+    font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  }
+  .cr-ample .cr-ligne .type-data {
+    font-size: 1.0625rem !important; /* passe devant la classe utilitaire de Periode */
+  }
+  .cr-ample .cr-etiquette {
+    font-size: 1rem;
+    padding: 0.4375rem 0.875rem;
   }
 
   /* Repli d'un emplacement 3D sans image : l'objet dans la lumière rouge. */

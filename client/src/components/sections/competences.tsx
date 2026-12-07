@@ -8,7 +8,7 @@ const cle = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCas
 
 export function Competences() {
   return (
-    <section id="competences" className="cr-section">
+    <section id="competences" className="cr-section cr-ample">
       <div className="cr-cadre">
         <Tete
           titre="Ce que je sais faire aujourd'hui."
@@ -67,20 +67,20 @@ function Referentiel() {
       <div className="mt-12 grid gap-4">
         {referentiel.map((c) => (
           <section key={c.cle} className="fiche rounded-[10px] p-6 sm:p-9">
-            <h3 className="type-title !text-[clamp(1.75rem,2.6vw,2.375rem)]">{c.nom}</h3>
-            <p className="mt-1.5 text-muted-foreground">{c.intitule}</p>
+            <h3 className="type-title !text-[clamp(2rem,3vw,2.75rem)]">{c.nom}</h3>
+            <p className="mt-2 text-muted-foreground">{c.intitule}</p>
 
             <div className={`mt-7 grid gap-7 lg:gap-9 ${c.annees.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
               {c.annees.map((a) => (
                 <div key={a.annee} className="border-t pt-4">
-                  <h4 className="font-semibold">BUT {a.annee}</h4>
-                  <ul className="mt-3 space-y-3">
+                  <h4 className="text-[1.25rem] font-semibold">BUT {a.annee}</h4>
+                  <ul className="mt-3.5 space-y-3.5">
                     {a.acs.map((ac, i) => {
                       const fait = travailles.has(ac.code);
                       return (
-                        <li key={ac.code + i} className="text-[1rem] leading-snug">
+                        <li key={ac.code + i} className="text-[1.1875rem] leading-snug">
                           <span
-                            className={`type-data mr-2 inline-block text-[0.875rem] font-semibold ${
+                            className={`type-data mr-2 inline-block text-[1rem] font-semibold ${
                               fait ? "rounded bg-rouge-profond px-1.5 py-0.5 text-white" : "text-muted-foreground"
                             }`}
                           >
@@ -99,7 +99,7 @@ function Referentiel() {
         ))}
       </div>
 
-      <p className="mt-6 text-[0.9375rem] text-muted-foreground">
+      <p className="mt-6 text-[1.0625rem] text-muted-foreground">
         Source : référentiel de compétences du BUT GEII, parcours {parcours}.
       </p>
     </div>

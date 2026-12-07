@@ -84,10 +84,10 @@ export function Parcours() {
         />
         <Lignes lignes={[poste, reserve, ...autres]} />
 
-        <div className="mt-[clamp(5rem,9vw,8rem)]">
+        <div className="cr-ample mt-[clamp(5rem,9vw,8rem)]">
           <Tete titre="Formation" />
+          <Lignes lignes={formation} />
         </div>
-        <Lignes lignes={formation} />
       </div>
     </section>
   );
