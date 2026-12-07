@@ -1,22 +1,14 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Bouton } from "@/components/bouton";
+import { Fin } from "@/components/layout";
 import { Readout } from "@/components/motion";
-import { CircuitTraces } from "@/components/backdrop";
-import { Board3D } from "@/components/board-3d";
-import { collins, alternance } from "@/content/collins";
+import { Periode, Roule, Tete, TitreItalique } from "@/components/scene";
+import { alternance, collins } from "@/content/collins";
 import { profile } from "@/content/profile";
 
 const b = import.meta.env.BASE_URL;
-
-/**
- * Page dédiée à Collins Aerospace.
- *
- * C'est le seul panneau sombre du site : toute l'audace visuelle est dépensée
- * ici, le reste des pages reste sur papier clair pour la vidéoprojection.
- * Le registre est celui d'un afficheur de cockpit — relevés chiffrés qui se
- * stabilisent, filets cyan, chasse resserrée sur les données.
- */
 
 /** Logo de l'entreprise, ou repli typographique tant qu'il n'est pas fourni. */
 function Wordmark() {
@@ -32,200 +24,158 @@ function Wordmark() {
       />
     );
   }
-
-  return (
-    <p className="text-2xl font-bold tracking-[-0.03em] [font-stretch:112%] sm:text-3xl">
-      {collins.name}
-    </p>
-  );
+  return <p className="text-[clamp(1.375rem,2.2vw,1.75rem)] font-medium tracking-[-0.03em]">{collins.name}</p>;
 }
 
+/** Page dédiée à Collins Aerospace. */
 export default function Collins() {
-  const renseignee = alternance.missions.length > 0;
+  const situation = [alternance.team, alternance.location && `site de ${alternance.location}`]
+    .filter(Boolean)
+    .join(", ");
 
   return (
-    <div className="panel min-h-screen">
-      {/* Barre de retour — la page a sa propre identité, pas le bandeau clair */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[hsl(var(--panel))]/96 backdrop-blur-[3px]">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[0.9375rem] text-white/70 transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {profile.firstName} {profile.lastName}
-          </Link>
-          <a
-            href={collins.site}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="type-data inline-flex items-center gap-1.5 text-[0.9375rem] text-white/55 transition-colors hover:text-white"
-          >
-            collinsaerospace.com
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
+    <div className="min-h-screen">
+      <header className="cr-nav" data-pastille>
+        <Link href="/" className="cr-marque inline-flex min-h-11 items-center gap-2.5">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {profile.firstName} {profile.lastName}
+        </Link>
+        <a
+          href={collins.site}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cr-btn cr-btn-mini cr-btn-creux"
+        >
+          <span className="sr-only sm:not-sr-only">
+            <Roule>collinsaerospace.com</Roule>
+          </span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </header>
 
-      <main className="relative overflow-hidden">
-        {/* Pistes cyan, cantonnées à la marge droite */}
-        <div
-          className="backdrop-layer on-panel hidden lg:block"
-          aria-hidden="true"
-        >
-          <CircuitTraces />
-          {/* Le panneau sombre est le seul endroit du site où un décor peut
-              vraiment respirer : la marge droite y est libre sur toute la
-              hauteur du bandeau d'ouverture. */}
-          <Board3D tone="panneau" className="absolute -right-40 top-0 h-[42rem] w-[42rem]" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          {/* ── Ouverture : allumage du panneau ─────────────────────────── */}
-          <div className="po-fade">
-            <Wordmark />
-          </div>
-
-          <div
-            className="po-horizon mt-8 h-px bg-[hsl(var(--efis))]"
-            style={{ animationDelay: "0.2s" }}
-          />
-
-          <h1 className="type-title po-fade mt-8 max-w-3xl text-balance" style={{ animationDelay: "0.35s" }}>
-            Là où je passe la moitié de mon année.
-          </h1>
-
-          <p
-            className="type-lead po-fade mt-6 max-w-2xl text-pretty text-white/72"
-            style={{ animationDelay: "0.5s" }}
-          >
-            {collins.intro}
-          </p>
-
-          {/* ── Relevés chiffrés ────────────────────────────────────────── */}
-          <section className="mt-16 border-t border-white/12 sm:mt-20">
-            <div className="grid gap-px bg-white/12 sm:grid-cols-3">
-              {collins.figures.map((f) => (
-                <div key={f.label} className="bg-[hsl(var(--panel))] px-1 py-8 sm:px-6">
-                  <p className="type-readout text-[hsl(var(--efis))]">
-                    <Readout value={f.value} decimals={f.decimals} />
-                    <span className="ml-1 text-[0.5em] align-baseline">{f.unit}</span>
-                  </p>
-                  <p className="mt-3 text-[1.0625rem] font-semibold">{f.label}</p>
-                  <p className="type-data mt-1 text-[0.9375rem] text-white/55">{f.note}</p>
-                </div>
-              ))}
+      <main>
+        <section className="cr-ouverture">
+          <div className="cr-ouverture-carte">
+            <img src={`${b}crimson/dune.webp`} alt="" width={1536} height={1024} />
+            <div className="cr-pose">
+              <Wordmark />
             </div>
-            <p className="type-data mt-6 text-[0.9375rem] text-white/45">
-              Source :{" "}
-              <a
-                href={collins.source.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-              >
-                {collins.source.label}
-              </a>
-            </p>
-          </section>
+            <div className="max-w-[56rem]">
+              <h1 className="cr-pose type-title !text-[clamp(2.5rem,6vw,5rem)]" style={{ animationDelay: "0.2s" }}>
+                <TitreItalique>Là où je passe la moitié de mon année.</TitreItalique>
+              </h1>
+              <p className="type-lead cr-pose mt-6 max-w-[44rem]" style={{ animationDelay: "0.45s" }}>
+                {collins.intro}
+              </p>
+            </div>
+          </div>
+        </section>
 
-          {/* ── Repères chronologiques — ici la numérotation est légitime ── */}
-          <section className="mt-20 sm:mt-28">
-            <h2 className="type-heading">Comment l'entreprise s'est formée</h2>
-            <ol className="mt-8 space-y-0">
+        <section className="cr-cadre pb-[clamp(3rem,6vw,5rem)] pt-[clamp(3rem,6vw,5rem)]">
+          <dl className="grid gap-px border-y bg-border sm:grid-cols-3">
+            {collins.figures.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse bg-background px-2 py-9 text-center">
+                <dt className="mt-3">
+                  {f.label}
+                  <span className="block text-[0.9375rem] text-muted-foreground">{f.note}</span>
+                </dt>
+                <dd className="type-chiffre">
+                  <Readout value={f.value} decimals={f.decimals} />
+                  {f.unit && <span className="ml-1.5 text-[0.55em]">{f.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-center text-[0.9375rem] text-muted-foreground">
+            Source :{" "}
+            <a
+              href={collins.source.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-foreground/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+            >
+              {collins.source.label}
+            </a>
+          </p>
+        </section>
+
+        <section className="cr-section py-[clamp(3.5rem,6vw,5.5rem)]">
+          <div className="cr-cadre">
+            <Tete titre="Comment l'entreprise s'est formée" />
+            <ol className="cr-lignes mx-auto max-w-[60rem]">
               {collins.timeline.map((t) => (
-                <li
-                  key={t.year}
-                  className="grid gap-2 border-t border-white/12 py-6 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8"
-                >
-                  <span className="type-data text-[1.0625rem] font-bold text-[hsl(var(--efis))]">{t.year}</span>
-                  <p className="max-w-2xl text-pretty text-white/78">{t.text}</p>
+                <li key={t.year} className="cr-ligne min-[860px]:grid-cols-[11rem_minmax(0,1fr)]">
+                  <span className="type-chiffre">{t.year}</span>
+                  <p className="type-lead max-w-[38rem] self-center">{t.text}</p>
                 </li>
               ))}
             </ol>
-          </section>
+          </div>
+        </section>
 
-          {/* ── Domaines ────────────────────────────────────────────────── */}
-          <section className="mt-20 sm:mt-28">
-            <h2 className="type-heading">Ce qu'ils fabriquent</h2>
-            <div className="mt-8 grid gap-px bg-white/12 sm:grid-cols-2">
-              {collins.domains.map((d) => (
-                <div key={d.title} className="bg-[hsl(var(--panel))] p-6 sm:p-7">
-                  <h3 className="text-[1.0625rem] font-bold">{d.title}</h3>
-                  <p className="mt-2 text-[1.0625rem] leading-relaxed text-white/68 text-pretty">{d.text}</p>
+        <section className="cr-section py-[clamp(3.5rem,6vw,5.5rem)]">
+          <div className="cr-cadre">
+            <Tete titre="Ce qu'ils fabriquent" />
+            <dl className="fiche mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] grid max-w-[60rem] gap-x-12 rounded-[10px] px-6 py-4 sm:grid-cols-2 sm:px-10 sm:py-6">
+              {collins.domains.map((d, i) => (
+                <div key={d.title} className={`py-6 ${i > 0 ? "border-t" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}>
+                  <dt className="font-serif text-[1.5rem] leading-tight tracking-[-0.02em]">{d.title}</dt>
+                  <dd className="mt-2 text-pretty text-muted-foreground">{d.text}</dd>
                 </div>
               ))}
-            </div>
-          </section>
+            </dl>
+          </div>
+        </section>
 
-          {/* ── Le groupe ───────────────────────────────────────────────── */}
-          <section className="mt-20 sm:mt-28">
-            <h2 className="type-heading">L'échelle du groupe</h2>
-            <p className="mt-6 max-w-2xl text-pretty text-white/78">
-              {collins.parentFacts.text} Le groupe compte {collins.parentFacts.employees} et a réalisé{" "}
-              {collins.parentFacts.sales}.
-            </p>
-          </section>
+        <section className="cr-section py-[clamp(3.5rem,6vw,5.5rem)]">
+          <div className="cr-cadre">
+            <Tete
+              titre="L'échelle du groupe"
+              lead={`${collins.parentFacts.text} Le groupe compte ${collins.parentFacts.employees} et a réalisé ${collins.parentFacts.sales}.`}
+            />
+          </div>
+        </section>
 
-          {/* ── Ma mission ──────────────────────────────────────────────── */}
-          <section className="mt-20 sm:mt-28">
-            <h2 className="type-heading">Ce que j'y fais</h2>
+        <section className="cr-section py-[clamp(3.5rem,6vw,5.5rem)]">
+          <div className="cr-cadre">
+            <Tete titre="Ce que j'y fais" />
+            <div className="mx-auto mt-[clamp(2.5rem,5vw,4.5rem)] max-w-[44rem] rounded-[14px] bg-surface p-7 ring-1 ring-white/10 sm:p-10">
+              <Periode>{`Depuis ${alternance.start}`}</Periode>
+              <p className="type-heading mt-3">{alternance.role}</p>
+              {situation && <p className="mt-2 text-muted-foreground first-letter:uppercase">{situation}</p>}
 
-            <p className="mt-5 text-[1.0625rem] text-white/60">
-              <span className="font-semibold text-white">{alternance.role}</span>
-              {alternance.team && `, ${alternance.team}`}
-              {alternance.location && `, site de ${alternance.location}`}.{" "}
-              {/* Même code que l'accueil : le magenta marque ce qui est en cours.
-                  Le jeton est redéfini dans la portée `.panel`, donc la valeur
-                  claire s'applique ici sans que ce composant ait à le savoir. */}
-              <span className="font-semibold text-[hsl(var(--actif))]">
-                Depuis {alternance.start}
-              </span>
-              .
-            </p>
-
-            {renseignee ? (
-              <>
-                <ul className="mt-8 space-y-0">
+              {alternance.missions.length > 0 ? (
+                <ul className="mt-6 w-full">
                   {alternance.missions.map((m) => (
-                    <li key={m} className="border-t border-white/12 py-5">
-                      <p className="max-w-2xl text-pretty text-white/78">{m}</p>
-                    </li>
+                    <li key={m} className="border-t py-4 text-pretty">{m}</li>
                   ))}
                 </ul>
-                {alternance.takeaways.length > 0 && (
-                  <>
-                    <h3 className="type-label mt-12 text-white/55">Ce que ça m'apporte</h3>
-                    <ul className="mt-4 space-y-3">
-                      {alternance.takeaways.map((t) => (
-                        <li key={t} className="flex gap-3 text-white/78">
-                          <span className="mt-[0.7rem] h-1 w-1 shrink-0 bg-[hsl(var(--efis))]" />
-                          <span className="max-w-2xl text-pretty">{t}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </>
-            ) : (
-              /* Pas de missions fabriquées : un tuteur d'alternance lit cette page. */
-              <p className="mt-8 max-w-2xl border-l-2 border-[hsl(var(--caution))] pl-5 text-white/68">
-                Le détail de mes missions arrive prochainement.
-              </p>
-            )}
-          </section>
+              ) : (
+                /* Pas de missions fabriquées : un tuteur d'alternance lit cette page. */
+                <p className="mt-6 w-full border-t pt-6">Le détail de mes missions arrive prochainement.</p>
+              )}
 
-          <div className="mt-20 border-t border-white/12 pt-8 sm:mt-28">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-[1.0625rem] text-white/70 transition-colors hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Retour au portfolio
-            </Link>
+              {alternance.missions.length > 0 && alternance.takeaways.length > 0 && (
+                <>
+                  <h3 className="type-label mt-6">Ce que ça m'apporte</h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {alternance.takeaways.map((t) => (
+                      <li key={t} className="text-pretty">{t}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+            <div className="mt-10 flex justify-center">
+              <Bouton href="/" interne>
+                Retour au portfolio
+              </Bouton>
+            </div>
           </div>
-        </div>
+        </section>
       </main>
+
+      <Fin />
     </div>
   );
 }

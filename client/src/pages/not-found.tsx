@@ -1,23 +1,21 @@
-import { ArrowLeft } from "lucide-react";
+import { Bouton } from "@/components/bouton";
+import { TitreItalique } from "@/components/scene";
+
+const b = import.meta.env.BASE_URL;
 
 export default function NotFound() {
-  const home = import.meta.env.BASE_URL;
-
   return (
-    <div className="bg-halo flex min-h-screen w-full items-center justify-center px-6">
-      <div className="max-w-md text-center">
-        <h1 className="type-title text-balance">Cette page n'existe pas.</h1>
-        <p className="mt-5 text-[1.0625rem] text-muted-foreground">
-          Le lien est peut-être erroné ou la page a été déplacée.
-        </p>
-        <a
-          href={home}
-          className="radius-control mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[1.0625rem] font-medium text-primary-foreground transition-colors duration-300 hover:bg-primary/90"
-        >
-          <ArrowLeft className="h-4 w-4" />
+    <main className="cr-ouverture">
+      <div className="cr-ouverture-carte cr-ouverture-centre">
+        <img src={`${b}crimson/dune.webp`} alt="" width={1536} height={1024} />
+        <h1 className="type-title">
+          <TitreItalique>Cette page n'existe pas.</TitreItalique>
+        </h1>
+        <p className="type-lead mb-8 mt-5">Le lien est peut-être erroné ou la page a été déplacée.</p>
+        <Bouton href="/" interne>
           Retour à l'accueil
-        </a>
+        </Bouton>
       </div>
-    </div>
+    </main>
   );
 }

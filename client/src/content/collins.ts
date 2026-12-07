@@ -88,8 +88,8 @@ export const collins = {
   /** Le groupe, pour situer l'échelle. */
   parentFacts: {
     text: "Collins est l'une des trois branches de RTX, aux côtés de Pratt & Whitney et de Raytheon.",
-    employees: "plus de 185 000 salariés",
-    sales: "88,6 Md$ de ventes en 2025",
+    employees: "plus de 185\u00a0000 salariés",
+    sales: "88,6\u00a0Md$ de ventes en 2025",
   },
 };
 
