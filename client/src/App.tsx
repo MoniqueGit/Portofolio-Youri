@@ -5,7 +5,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Reticule } from "@/components/cursor";
 import { EASE } from "@/components/motion";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
@@ -36,15 +35,8 @@ function Pages() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
-
-  /* Le réticule est monté hors des pages : il ne peut pas hériter du fond.
-     On lui signale donc ici la seule page sombre du site. */
-  useEffect(() => {
-    const html = document.documentElement;
-    if (location === "/collins") html.dataset.panneau = "1";
-    else delete html.dataset.panneau;
+    // Sans « instant », le défilement doux du site ferait remonter toute la page.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location]);
 
   return (
@@ -71,7 +63,6 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Reticule />
         <WouterRouter base={base}>
           <Pages />
         </WouterRouter>

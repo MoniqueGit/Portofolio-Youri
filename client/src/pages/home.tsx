@@ -10,15 +10,16 @@ import {
 } from "lucide-react";
 
 import { Layout } from "@/components/layout";
+import { Hero } from "@/components/sections/hero";
+import { Profil } from "@/components/sections/profil";
+import { CollinsApercu } from "@/components/sections/collins-apercu";
 import { useAimant } from "@/components/cursor";
 import { Parallax, Readout, EASE } from "@/components/motion";
 import { ProjectCard, ProjectDossier, ProjectStack } from "@/components/project-card";
 import { ChaineTest } from "@/components/chaine-test";
-import { HeroMagnetique } from "@/components/hero-magnetique";
 import { Reveal } from "@/components/reveal";
 import { VitrinePerso } from "@/components/vitrine-perso";
 import { CarteExperience } from "@/components/carte-experience";
-import { HeroBackdrop } from "@/components/backdrop";
 import { EngagementCard } from "@/components/engagement-card";
 import { Board3D } from "@/components/board-3d";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -184,280 +185,6 @@ function PillLink({
         {inner}
       </a>
     </span>
-  );
-}
-
-/* ── Hero : la séquence d'allumage ────────────────────────────────────────── */
-
-function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 70]);
-
-  return (
-    <section
-      id="top"
-      ref={ref}
-      className="relative flex min-h-[86svh] items-center overflow-hidden px-5 pb-14 pt-24 sm:px-8 sm:pb-20 sm:pt-32 lg:min-h-[92svh]"
-    >
-      <HeroBackdrop />
-
-      <motion.div
-        className="relative z-10 mx-auto w-full max-w-6xl"
-        style={reduced ? undefined : { opacity, y }}
-      >
-        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
-          {/* `data-mercure-epargne` : la nappe de métal du fond MESURE ce bloc
-              et s'y éteint. Le repère vit ici, sur le vrai conteneur du texte,
-              plutôt que dans une zone devinée côté shader — une maquette qui
-              bouge emmène la protection avec elle. */}
-          <div className="relative" data-mercure-epargne>
-            {/*
-              La réglette de repères qui longeait le prénom a été RETIRÉE le
-              28/09/2026 — Youri ne l'aimait pas. Son animation d'allumage
-              (`po-rail`) faisait partie du moment orchestré d'ouverture ; le
-              reste de la séquence — le nom qui monte derrière son cache, la
-              ligne d'horizon qui se trace — tient très bien sans elle, et le
-              nom gagne l'espace à sa gauche.
-
-              Ne pas la remettre « pour équilibrer » : c'est un choix de Youri,
-              pas un oubli.
-            */}
-
-            {/* Les deux lignes du nom montent l'une après l'autre derrière un
-                cache, pendant que l'ensemble s'élargit. Le décalage fait lire
-                « Youri » avant « Figuié » au lieu d'un bloc qui surgit. */}
-            {/* Les lettres du nom repondent au pointeur (16/09/2026). La montee
-                derriere un cache est conservee : c'est le geste d'allumage. */}
-            <HeroMagnetique lignes={[profile.firstName, profile.lastName]} />
-
-            {/* Ligne d'horizon : elle se trace, comme à la mise sous tension */}
-            <div
-              className="po-horizon mt-7 h-px w-full max-w-xl bg-[hsl(var(--efis))]"
-              style={{ animationDelay: "0.1s" }}
-            />
-
-            <p
-              className="type-lead po-fade mt-6 max-w-xl text-pretty text-muted-foreground sm:mt-7"
-              style={{ animationDelay: "0.55s" }}
-            >
-              {profile.tagline}
-            </p>
-
-            <div className="po-fade mt-8 flex flex-wrap gap-3 sm:mt-10" style={{ animationDelay: "0.95s" }}>
-              <PillLink href="/collins" internal>La page Collins Aerospace</PillLink>
-              <PillLink
-                href={`${b}${profile.cvFile}`}
-                download="CV_Youri_Figuie.pdf"
-                variant="secondary"
-                icon={Download}
-              >
-                Télécharger le CV
-              </PillLink>
-              <PillLink href={profile.linkedin} external variant="secondary" icon={Linkedin}>
-                LinkedIn
-              </PillLink>
-            </div>
-          </div>
-
-          {/* Pas de `order-first` : sur mobile le nom doit être lu avant la photo,
-              sinon les boutons tombent sous la ligne de flottaison. */}
-          <div className="po-fade" style={{ animationDelay: "1.15s" }}>
-            <Parallax distance={22} className="mx-auto max-w-[15rem] sm:max-w-[18rem] lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] border border-border bg-subtle">
-                <img
-                  src={`${b}${profile.photo}`}
-                  alt={`Portrait de ${profile.firstName} ${profile.lastName}`}
-                  className="h-full w-full object-cover"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-            </Parallax>
-          </div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ── Bandeau de repères ───────────────────────────────────────────────────── */
-
-/**
- * Bandeau de reperes, restyle le 16/09/2026 a la demande de Youri : quatre
- * cases grises identiques, c'etait le tic n°6 de l'audit.
- *
- * Chaque case porte maintenant son icone et sa couleur d'etat. La couleur
- * n'est pas decorative : elle suit le code des afficheurs deja en place sur
- * le site — MAGENTA pour ce qui est en cours (« Depuis 2026 »), cyan pour le
- * reste. L'etat se deduit du libelle, rien a saisir en double dans profile.ts.
- */
-const ICONES_REPERES = [Building2, GraduationCap, CalendarClock, Shield];
-
-function Highlights() {
-  return (
-    <section className="relative">
-      {/* Trame de calage, comme en marge d'un plan technique. */}
-      <span
-        className="trame-points pointer-events-none absolute right-6 top-4 hidden h-10 w-24 opacity-70 lg:block"
-        aria-hidden="true"
-      />
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-6 sm:grid-cols-4 sm:gap-4 sm:px-8">
-        {highlights.map((h, i) => {
-          const Icone = ICONES_REPERES[i] ?? Building2;
-          const enCours = h.value.startsWith("Depuis");
-          const teinte = enCours ? "hsl(var(--actif))" : "hsl(var(--efis))";
-          return (
-            <div
-              key={h.label}
-              className="bloc relief relief-verre group relative overflow-hidden px-5 py-7 sm:px-6 sm:py-8"
-            >
-              {/* Filet de tete : c'est la facon dont ce design system marque
-                  un bloc, plutot qu'une ombre qui enfle. Il se revele au survol. */}
-              <span
-                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                style={{ background: teinte }}
-                aria-hidden="true"
-              />
-              <Icone
-                className="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5"
-                style={{ color: teinte }}
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-              <p className="mt-3.5 text-[1.0625rem] font-bold tracking-[-0.02em] [font-stretch:106%] sm:text-xl">
-                {h.value}
-              </p>
-              <p className="type-data mt-1.5 text-[0.9375rem] text-muted-foreground">{h.label}</p>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/* ── Profil ───────────────────────────────────────────────────────────────── */
-
-function About() {
-  return (
-    <Section id="profil" decor="droite">
-      <SectionHeader title="Apprendre en faisant, pas seulement en écoutant." lead={about.intro} />
-
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {about.facts.map((fact) => (
-          <div key={fact.label} className="bloc relief relief-verre p-6">
-            <p className="type-label text-muted-foreground">{fact.label}</p>
-            <ul className="mt-4 space-y-2.5">
-              {fact.items.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[1.0625rem] leading-snug">
-                  <span className="mt-[0.6rem] h-1 w-1 shrink-0 bg-[hsl(var(--efis))]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-/* ── Ce que je fais en dehors ─────────────────────────────────────────────── */
-
-const ICONES_PASSION = [Tent, Dumbbell, Cpu];
-
-/**
- * Section personnelle (demande de Youri du 28/09/2026).
- *
- * Les trois centres d'intérêt viennent de ses données ; `texte` et `detail`
- * sont vides tant qu'il ne les a pas écrits, et la section s'affiche alors
- * proprement sans eux. On n'invente pas une personnalité : elle se dément au
- * premier entretien.
- *
- * Boîtes alignées sur la refonte du 16/09/2026 (demande de Youri du 28/09) :
- * cette section était née avec l'ancien vocabulaire — une grille séparée par
- * des filets d'un pixel — alors que tout le reste de la page était passé aux
- * blocs en relief. Elle reprend donc `bloc relief relief-verre`, exactement
- * comme les fiches de la section « Profil » juste au-dessus : ce sont les
- * mêmes objets (une tuile d'information qu'on ne clique pas), ils doivent se
- * ressembler. Le survol vient de `.relief` : le bloc monte de 2 px et son
- * ombre cyan s'ouvre — aucune règle de plus à écrire.
- */
-function Passions() {
-  return (
-    <Section id="passions" decor="droite">
-      <SectionHeader
-        title="En dehors de l'électronique."
-        lead={passions.texte || undefined}
-      />
-
-      <div className="mt-14 grid gap-4 sm:grid-cols-3">
-        {passions.centres.map((c, i) => {
-          const Icone = ICONES_PASSION[i] ?? Cpu;
-          return (
-            <div key={c.nom} className="bloc relief relief-verre group p-7">
-              {/* Le relief de l'icône au survol demande une chaîne `preserve-3d`
-                  et une perspective sur un ancêtre : sans elles, `translateZ`
-                  s'aplatit en silence. Ici, pas de perspective — l'icône se
-                  contente donc de monter, ce qui suffit sur une tuile fixe. */}
-              <Icone
-                className="h-6 w-6 text-[hsl(var(--efis))] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5"
-                strokeWidth={1.6}
-              />
-              <h3 className="mt-5 text-[1.0625rem] font-bold tracking-[-0.02em]">{c.nom}</h3>
-              {c.detail && (
-                <p className="mt-2.5 text-[1.0625rem] leading-relaxed text-muted-foreground text-pretty">
-                  {c.detail}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </Section>
-  );
-}
-
-/* ── Collins : l'aperçu qui renvoie vers la page dédiée ───────────────────── */
-
-function CollinsTeaser() {
-  return (
-    <Section id="collins" decor="gauche">
-      <SectionHeader
-        title="Mon alternance chez Collins Aerospace."
-        lead={collins.intro}
-      />
-
-      <div className="mt-12 grid gap-4 sm:grid-cols-3">
-        {collins.figures.map((f) => (
-          <div key={f.label} className="bloc relief teinte-cyan px-4 py-7 sm:px-6">
-            {/* Les chiffres se stabilisent à l'arrivée à l'écran, comme sur la
-                page dédiée : le mouvement MONTRE la valeur qui arrive. Ils
-                étaient statiques ici, ce qui rompait la cohérence entre les
-                deux pages. `Readout` gère seul le mouvement réduit et annonce
-                la valeur finale aux lecteurs d'écran. */}
-            <p className="type-readout text-primary">
-              <Readout value={f.value} decimals={f.decimals} />
-              <span className="ml-1 text-[0.5em] align-baseline">{f.unit}</span>
-            </p>
-            <p className="type-data mt-3 text-[0.9375rem] text-muted-foreground">{f.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10">
-        <Link
-          href="/collins"
-          className="group inline-flex items-center gap-2 border-b-2 border-[hsl(var(--efis))] pb-1 text-[1.0625rem] font-semibold transition-colors hover:text-primary"
-        >
-          L'entreprise, ses chiffres et ce que j'y fais
-          <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
-        </Link>
-      </div>
-    </Section>
   );
 }
 
@@ -924,10 +651,8 @@ export default function Home() {
   return (
     <Layout>
       <Hero />
-      <Highlights />
-      <About />
-      <Passions />
-      <CollinsTeaser />
+      <Profil />
+      <CollinsApercu />
       <Journey />
       <Skills />
       <Projects />
