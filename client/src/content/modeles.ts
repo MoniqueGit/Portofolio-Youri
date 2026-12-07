@@ -40,5 +40,5 @@ export const modeles: Record<string, Modele> = {
   "projet-atlas": {},
   "projet-nlmb-collection": {},
 
-  cloture: { poster: "statue.webp", gardeFond: true },
+  cloture: { poster: "fin.webp", gardeFond: true },
 };
