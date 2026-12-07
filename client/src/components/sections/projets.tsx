@@ -185,6 +185,7 @@ export function Projets() {
                         <p>{p.summary}</p>
                         <button
                           type="button"
+                          id={`dossier-${p.slug}`}
                           className="cr-btn cr-btn-mini"
                           tabIndex={cache ? -1 : undefined}
                           aria-label={`Ouvrir le dossier du projet ${p.title}`}

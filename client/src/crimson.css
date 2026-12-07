@@ -112,7 +112,7 @@
   }
 
   .cr-btn-creux {
-    background: rgb(0 0 0 / 0.28);
+    background: rgb(0 0 0 / 0.5);
     color: hsl(var(--foreground));
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
   }
@@ -220,11 +220,7 @@
   .cr-liens a {
     position: relative;
     padding-block: 0.625rem;
-    opacity: 0.86;
-    transition: opacity 0.3s;
-  }
-  .cr-liens a[aria-current] {
-    opacity: 1;
+    color: #fff;
   }
   .cr-liens a[aria-current]::after {
     content: "";
@@ -276,6 +272,15 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* Assombrit le haut de la carte, pour lire la navigation sur la lueur rouge. */
+  .cr-hero-carte::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    height: 9rem;
+    background: linear-gradient(rgb(20 0 0 / 0.5), rgb(20 0 0 / 0.3) 45%, transparent);
   }
   /*
    * Les deux mains, dans les proportions de l'image fournie par Youri
@@ -546,7 +551,7 @@
   }
   .cr-ton-rouge {
     color: #fff;
-    background: linear-gradient(180deg, #b7190f, #94100a 55%, #6f0a06);
+    background: linear-gradient(180deg, #ad170d, #94100a 55%, #6f0a06);
   }
   /* Un voyant rouge sur fond rouge ne se verrait pas. */
   .cr-ton-rouge .cr-encours::before {
@@ -1030,9 +1035,6 @@
     :is(a, button):hover .cr-roule > span + span {
       transform: translateY(0);
     }
-    .cr-liens a:hover {
-      opacity: 1;
-    }
     .cr-btn:hover:not(:disabled) {
       background: #fff;
     }
@@ -1083,11 +1085,11 @@
     }
     .cr-main-gauche {
       top: 4.75rem;
-      width: 70cqw;
+      width: min(70cqw, 27rem);
     }
     .cr-main-droite {
       bottom: 3rem;
-      width: 70cqw;
+      width: min(70cqw, 27rem);
     }
     .cr-hero-texte p {
       max-width: 30rem;

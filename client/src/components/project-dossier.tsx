@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Download, FileText } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Slot3D } from "@/components/slot-3d";
@@ -36,10 +36,19 @@ function Titre({ children }: { children: string }) {
 }
 
 /** Le dossier d'un projet : on s'y arrête pour lire, donc sur fiche argentée. */
-export function ProjectDossier({ project, onClose }: { project: Project | null; onClose: () => void }) {
+export function ProjectDossier({ project: ouvert, onClose }: { project: Project | null; onClose: () => void }) {
+  // Gardé pendant la fermeture : sinon la fenêtre se vide avant d'avoir disparu.
+  const dernier = useRef(ouvert);
+  if (ouvert) dernier.current = ouvert;
+  const project = dernier.current;
+
   return (
-    <Dialog open={project !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="fiche max-h-[88dvh] w-[calc(100%-1.5rem)] max-w-3xl gap-0 overflow-y-auto rounded-[14px] border-0 p-0">
+    <Dialog open={ouvert !== null} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        // Sans déclencheur déclaré, Radix perdrait le focus : on le rend au bouton du projet.
+        onCloseAutoFocus={() => document.getElementById(`dossier-${project?.slug}`)?.focus({ preventScroll: true })}
+        className="fiche max-h-[88dvh] w-[calc(100%-1.5rem)] max-w-3xl gap-0 overflow-y-auto rounded-[14px] border-0 p-0"
+      >
         {project && (
           <article>
             <div className={`w-full overflow-hidden ${project.cover ? "aspect-[16/9]" : "h-36 sm:h-44"}`}>
