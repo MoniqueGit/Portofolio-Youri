@@ -37,7 +37,8 @@ export const modeles: Record<string, Modele> = {
   "projet-carte-stm32": {},
   "projet-robot-suiveur-de-ligne": {},
   "projet-locker-room-rfid": {},
-  "projet-atlas": {},
+  "projet-recoover": {},
+  "projet-atlas-stay": {},
   "projet-nlmb-collection": {},
 
   cloture: { poster: "fin.webp", gardeFond: true },

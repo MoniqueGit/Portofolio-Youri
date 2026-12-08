@@ -5,7 +5,7 @@
  */
 import {
   Cpu, Wrench, Code2, MonitorCog, Zap, CircuitBoard, Bot,
-  Nfc, LayoutDashboard, Shirt, Mail, Phone, Linkedin, MapPin,
+  Nfc, ReceiptText, ConciergeBell, Shirt, Mail, Phone, Linkedin, MapPin,
   type LucideIcon,
 } from "lucide-react";
 
@@ -290,8 +290,14 @@ export type Project = {
   desc: string;
   tags: string[];
   context: string;
-  /** Ce qui a été fait, point par point. Affiché dans le dossier. */
+  /** Ce qui a été fait, point par point. Vide ⇒ la rubrique du dossier ne s'affiche pas. */
   highlights: string[];
+  /** Ce que fait le produit, quand c'est distinct de ce que Youri a fait. */
+  fonctions?: { titre: string; points: string[] };
+  /** Où en est le projet : encart en tête du dossier. */
+  note?: { titre: string; texte: string };
+  /** Adresses en ligne. La première est aussi proposée sur la carte. */
+  liens?: { label: string; url: string }[];
   /**
    * Photo de couverture — nom de fichier déposé dans `client/public/projets/`.
    * Tant que la clé est absente, la carte affiche proprement l'icône de repli.
@@ -412,20 +418,71 @@ export const personalProjects: Project[] = [
       "Retour d'état visuel par LED.",
     ],
   },
+  /*
+   * Recoover et Atlas Stay : textes tirés de leurs sites (08/12/2026). Le rôle de
+   * Youri et les technologies n'y figurent pas : ne rien ajouter sans lui.
+   */
   {
-    slug: "atlas",
-    title: "Atlas",
-    icon: LayoutDashboard,
+    slug: "recoover",
+    title: "Recoover",
+    icon: ReceiptText,
     origin: "Projet perso",
-    status: "En développement",
-    summary: "Automatisation pour gérants de locations.",
-    desc: "Solution tout-en-un pour gérants de locations courte durée : automatisation des tâches récurrentes (messages, check-in, calendrier) et tableau de bord centralisé des réservations.",
-    tags: ["Automatisation", "Dashboard", "n8n", "Web"],
-    context: "Projet personnel en cours de développement.",
+    status: "Démo en ligne",
+    summary: "Aide aux contestations pour restaurateurs sur Uber Eats.",
+    desc: "Outil destiné aux restaurateurs présents sur Uber Eats. Le remboursement d'un client peut être imputé au restaurant, et vérifier chaque dossier prend du temps. Recoover part du rapport de commandes erronées pour repérer les dossiers à examiner et préparer les contestations, sans accéder au compte Uber Eats.",
+    tags: ["Web", "Import CSV", "Suivi de dossiers"],
+    context: "Projet personnel. Produit indépendant, sans lien avec Uber.",
+    note: {
+      titre: "Démonstration en ligne",
+      texte: "Elle se parcourt sans inscription, sur un restaurant fictif. La compatibilité avec les exports Uber Eats réels est en cours de validation.",
+    },
+    highlights: [],
+    fonctions: {
+      titre: "Ce que fait Recoover",
+      points: [
+        "Importe le rapport de commandes erronées et écarte les doublons.",
+        "Fait passer en premier les dossiers encore dans le délai estimé.",
+        "Prépare un brouillon de contestation à partir des faits confirmés, que le restaurateur relit et dépose lui-même.",
+        "Suit les remboursements confirmés.",
+      ],
+    },
+    liens: [
+      { label: "Voir le site", url: "https://recoover.site/" },
+      { label: "Essayer la démonstration guidée", url: "https://recoover.site/demo/recoover.html?demo=guide#vue" },
+    ],
+  },
+  {
+    slug: "atlas-stay",
+    title: "Atlas Stay",
+    icon: ConciergeBell,
+    origin: "Projet perso",
+    status: "Annulé",
+    summary: "Conciergerie IA pour locations courte durée.",
+    desc: "Solution tout-en-un pour gérants de locations courte durée : automatisation des tâches récurrentes (messages, check-in, calendrier) et tableau de bord centralisé des réservations. Léa, une assistante IA, y répond aux voyageurs à toute heure.",
+    tags: ["Automatisation", "Dashboard", "n8n", "Web", "IA"],
+    context: "Projet personnel, aujourd'hui annulé.",
+    note: {
+      titre: "Projet annulé",
+      texte: "Le service est arrêté, mais le travail reste visible : le site est conservé comme vitrine, et le tableau de bord comme le portail invité se consultent en démonstration, avec des données fictives.",
+    },
     highlights: [
       "Automatisation des messages aux voyageurs.",
       "Automatisation du check-in et du calendrier.",
       "Tableau de bord centralisé de suivi des réservations.",
+    ],
+    fonctions: {
+      titre: "Ce que l'on trouve dans Atlas Stay",
+      points: [
+        "Léa, l'assistante IA : elle répond dans la langue du voyageur et alerte le gérant en cas d'urgence.",
+        "Un portail invité, ouvert par QR code et protégé par un code PIN : infos du séjour, règlement, guide du quartier, consignes de départ.",
+        "Un tableau de bord : revenus, taux d'occupation, arrivées et départs.",
+        "Un calendrier qui réunit les réservations de tous les logements.",
+      ],
+    },
+    liens: [
+      { label: "Voir le site", url: "https://atlas-stay.com/" },
+      { label: "Démonstration du tableau de bord", url: "https://app.atlas-stay.com/" },
+      { label: "Démonstration du portail invité", url: "https://guest.atlas-stay.com/" },
     ],
   },
   {

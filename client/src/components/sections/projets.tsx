@@ -184,16 +184,31 @@ export function Projets() {
                       </div>
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                         <p>{p.summary}</p>
-                        <button
-                          type="button"
-                          id={`dossier-${p.slug}`}
-                          className="cr-btn cr-btn-mini"
-                          tabIndex={cache ? -1 : undefined}
-                          aria-label={`Ouvrir le dossier du projet ${p.title}`}
-                          onClick={() => setOuvert(p)}
-                        >
-                          <Roule>Ouvrir le dossier</Roule>
-                        </button>
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            id={`dossier-${p.slug}`}
+                            className="cr-btn cr-btn-mini"
+                            tabIndex={cache ? -1 : undefined}
+                            aria-label={`Ouvrir le dossier du projet ${p.title}`}
+                            onClick={() => setOuvert(p)}
+                          >
+                            <Roule>Ouvrir le dossier</Roule>
+                          </button>
+                          {p.liens?.[0] && (
+                            <a
+                              href={p.liens[0].url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              draggable={false}
+                              className="cr-btn cr-btn-mini cr-btn-creux"
+                              tabIndex={cache ? -1 : undefined}
+                              aria-label={`${p.liens[0].label} : ${p.title} (nouvel onglet)`}
+                            >
+                              <Roule>{p.liens[0].label}</Roule>
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </article>

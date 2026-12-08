@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Slot3D } from "@/components/slot-3d";
 import type { Project } from "@/content/profile";
@@ -35,6 +35,19 @@ function Titre({ children }: { children: string }) {
   return <h3 className="mt-9 border-t pt-5 font-semibold">{children}</h3>;
 }
 
+function Points({ titre, points }: { titre: string; points: string[] }) {
+  return (
+    <>
+      <Titre>{titre}</Titre>
+      <ul className="mt-3 list-disc space-y-2 pl-5">
+        {points.map((p) => (
+          <li key={p} className="text-pretty">{p}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /** Le dossier d'un projet : on s'y arrête pour lire, donc sur fiche argentée. */
 export function ProjectDossier({ project: ouvert, onClose }: { project: Project | null; onClose: () => void }) {
   // Gardé pendant la fermeture : sinon la fenêtre se vide avant d'avoir disparu.
@@ -60,12 +73,40 @@ export function ProjectDossier({ project: ouvert, onClose }: { project: Project 
               <DialogDescription className="mt-2.5 !text-[1.0625rem]">{project.context}</DialogDescription>
               <p className="mt-6 max-w-[65ch] text-pretty">{project.desc}</p>
 
-              <Titre>Ce que j'ai fait</Titre>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                {project.highlights.map((h) => (
-                  <li key={h} className="text-pretty">{h}</li>
-                ))}
-              </ul>
+              {project.note && (
+                <div className="mt-6 rounded-lg border bg-surface px-5 py-4">
+                  <p className="font-semibold">{project.note.titre}</p>
+                  <p className="mt-1 text-pretty">{project.note.texte}</p>
+                </div>
+              )}
+
+              {!!project.liens?.length && (
+                <>
+                  <Titre>En ligne</Titre>
+                  <ul className="mt-4 grid gap-2">
+                    {project.liens.map((l) => (
+                      <li key={l.url}>
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-12 items-center gap-3 rounded-lg border bg-surface px-4 py-2.5 transition-colors hover:bg-white"
+                        >
+                          <span className="flex-1">
+                            {l.label}
+                            <span className="sr-only"> (nouvel onglet)</span>
+                          </span>
+                          <span className="hidden text-[0.9375rem] text-muted-foreground sm:inline">{new URL(l.url).host}</span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              {project.highlights.length > 0 && <Points titre="Ce que j'ai fait" points={project.highlights} />}
+              {project.fonctions && <Points {...project.fonctions} />}
 
               {!!project.acs?.length && (
                 <>
@@ -129,7 +170,8 @@ export function ProjectDossier({ project: ouvert, onClose }: { project: Project 
                 {project.tags.map((t) => (
                   <li key={t} className="cr-etiquette">{t}</li>
                 ))}
-                {project.status && <li className="cr-etiquette font-semibold">{project.status}</li>}
+                {/* Avec un encart, l'état du projet est déjà dit plus haut. */}
+                {project.status && !project.note && <li className="cr-etiquette font-semibold">{project.status}</li>}
               </ul>
 
               {!!project.gallery?.length && (
