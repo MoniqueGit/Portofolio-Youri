@@ -183,7 +183,25 @@ export function Projets() {
                         </span>
                       </div>
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                        <p>{p.summary}</p>
+                        <div>
+                          <p>{p.summary}</p>
+                          {p.equipe && (
+                            <p className="text-[0.9375rem] text-muted-foreground">
+                              {p.equipe.mention}{" "}
+                              <a
+                                href={p.equipe.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                draggable={false}
+                                className="cr-lien-equipe"
+                                tabIndex={cache ? -1 : undefined}
+                                aria-label={`${p.equipe.nom}, le projet sur son site (nouvel onglet)`}
+                              >
+                                {p.equipe.nom}
+                              </a>
+                            </p>
+                          )}
+                        </div>
                         <div className="flex flex-wrap gap-2">
                           <button
                             type="button"

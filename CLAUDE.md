@@ -26,11 +26,17 @@
    champs existent, vides, et les lignes ne s'affichent pas tant qu'ils le sont.
 3. Figurant — France Télévisions, "Karma - Trop jeunes pour se taire" — 2025-2026
 4. Hôte de caisse polyvalent — Log'in Solutions, Prades-Le-Lez — 2024
+5. Secrétaire du BDE GEII, IUT de Montpellier — mandat 2026-2027 (confirmé le 08/12/2026)
 
-## Projets académiques réels (exactement ces 3, pas d'autres)
-1. Dé électronique — conception circuit, intégration composants, tests et correction de bugs
-2. Soudure carte STM32 — assemblage, contrôle connexions, validation C (STMicroelectronics)
-3. Robot suiveur de ligne analogique — capteurs, réglages électroniques, tests prototype
+## Projets académiques réels (ces 9, confirmés par Youri le 08/12/2026)
+Tous menés avec **Eddie Fisher** (binôme ; groupe de cinq pour le tracker), crédité sur chaque
+carte et chaque dossier avec un lien vers https://eddiefisher3107.github.io/projets.html
+(champ `equipe`). Jamais sur les projets personnels. Ne pas attribuer à Youri seul un travail
+que seul le site d'Eddie décrit.
+- **BUT 1** : dé électronique (analyse d'une carte puis réparation d'une autre, **pas une
+  conception**), carte STM32 (carte Jipada), robot suiveur de ligne (versions analogique et
+  numérique), capteur PT100, testeur de batterie, commande de malaxeur, tracker de lumière
+- **BUT 2** : shield moteur (en cours), transmission infrarouge
 
 ## Compétences réelles (NE PAS INVENTER d'autres)
 - Langages : C/C++, Python, HTML
@@ -129,8 +135,7 @@ site de renuméroter un référentiel officiel.
 
 ### Projets : année, compétences et pièces de dossier
 Trois champs ajoutés au type `Project` le 28/09/2026 :
-- `annee` (1 | 2 | 3) — regroupe les projets dans la section Projets. Les trois
-  projets académiques sont de **BUT 1** (confirmé par Youri le 07/12/2026).
+- `annee` (1 | 2 | 3) — regroupe les projets dans la section Projets.
 - `acs` — codes du référentiel travaillés. ⚠ **PROPOSITION** déduite des descriptions
   que Youri a lui-même écrites, pas une validation. La page l'écrit noir sur blanc :
   « rapprochement proposé …, à valider avec l'enseignant ». Un site ne valide pas une
@@ -181,7 +186,8 @@ sinon il sert à la racine et les fichiers renvoient 404 :
 
 ## Photos de projet
 - Déposer les images dans `client/public/projets/` (JPG ou WebP, format paysage ~16/10,
-  largeur 1200–1600 px, < 300 Ko).
+  largeur 1200–1600 px, < 300 Ko). La couverture s'affiche entière sur fond rouge (`.cr-photo`) :
+  un format portrait convient aussi.
 - Les référencer dans `client/src/content/profile.ts` sur le projet concerné :
   `cover: "carte-stm32.jpg"` pour la vignette, `gallery: ["...", "..."]` pour le dossier.
 - Sans `cover`, la carte affiche proprement son icône de repli : rien n'est cassé,
@@ -223,9 +229,9 @@ qu'en global : le conteneur distant est éphémère, un `-g` disparaît avec lui
 - Ne JAMAIS remettre "Alexandre Durand", "AD.Systems", "IUT Ville d'Avray", "TECH-DEFENSE SOLUTIONS", "AERO-LAB INNOVATION", "VHDL", "FPGA", "ROS", "OpenCV"
 - Toujours vérifier la cohérence avec le CV PDF avant d'ajouter du contenu
 - Répartition du contenu, depuis le 15/09/2026 : l'export `experiences` de
-  `profile.ts` contient TROIS entrées (Collins, Figurant, Hôte de caisse Log'in
-  Solutions) et le réserviste vit à part dans l'export `engagement`, rendu par sa
-  propre carte. Les quatre expériences réelles sont bien toutes à l'écran — elles
+  `profile.ts` contient QUATRE entrées (Collins, BDE GEII, Figurant, Hôte de caisse
+  Log'in Solutions) et le réserviste vit à part dans l'export `engagement`, rendu par sa
+  propre carte. Les cinq expériences réelles sont bien toutes à l'écran — elles
   ne sont simplement pas dans la même liste.
   (Cette note remplace une remarque devenue fausse, qui parlait d'un désaccord entre
   la liste du site et la section « Expériences réelles » ci-dessus. Celle-ci cite

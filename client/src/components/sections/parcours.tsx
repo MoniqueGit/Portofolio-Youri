@@ -11,6 +11,7 @@ type Ligne = {
   tags: readonly string[];
   href?: string;
   lien?: string;
+  logo?: string;
 };
 
 /** Les deux-points ne passent pas seuls à la ligne. */
@@ -32,7 +33,7 @@ function Modules({ lignes }: { lignes: Ligne[] }) {
   return (
     <Bus>
       {lignes.map((l) => {
-        const plein = l.points.length === 0;
+        const plein = l.points.length === 0 && !l.logo;
         return (
           <article
             key={l.titre + l.lieu}
@@ -54,11 +55,24 @@ function Modules({ lignes }: { lignes: Ligne[] }) {
 
             {!plein && (
               <div className="cr-module-corps">
-                <ul className={l.points.length > 1 ? "cr-module-points" : "cr-module-phrase"}>
-                  {l.points.map((p) => (
-                    <li key={p}>{insecable(p)}</li>
-                  ))}
-                </ul>
+                {l.logo && (
+                  <img
+                    src={`${import.meta.env.BASE_URL}parcours/${l.logo}`}
+                    alt=""
+                    width={214}
+                    height={247}
+                    loading="lazy"
+                    decoding="async"
+                    className="cr-module-logo"
+                  />
+                )}
+                {l.points.length > 0 && (
+                  <ul className={l.points.length > 1 ? "cr-module-points" : "cr-module-phrase"}>
+                    {l.points.map((p) => (
+                      <li key={p}>{insecable(p)}</li>
+                    ))}
+                  </ul>
+                )}
                 <Etiquettes tags={l.tags} />
               </div>
             )}
@@ -78,6 +92,7 @@ const [poste, ...autres] = experiences.map(
     tags: e.tags,
     href: e.href,
     lien: e.hrefLabel,
+    logo: e.logo,
   }),
 );
 

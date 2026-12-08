@@ -5,6 +5,7 @@
  */
 import {
   Cpu, Wrench, Code2, MonitorCog, Zap, CircuitBoard, Bot,
+  Cog, RadioReceiver, Thermometer, BatteryMedium, SlidersHorizontal, Sun,
   Nfc, ReceiptText, ConciergeBell, Shirt, Mail, Phone, Linkedin, MapPin,
   type LucideIcon,
 } from "lucide-react";
@@ -104,6 +105,8 @@ export type Experience = {
   /** Lien vers la page dédiée, le cas échéant. */
   href?: string;
   hrefLabel?: string;
+  /** Logo sur fond blanc, dans `client/public/parcours/`. */
+  logo?: string;
 };
 
 export const experiences: Experience[] = [
@@ -121,6 +124,14 @@ export const experiences: Experience[] = [
   /* Le réserviste n'est plus listé ici : il a sa propre carte, plus bas dans
      cette même section. Voir `engagement` ci-dessous. Le sortir de la liste
      évite de dire deux fois la même chose sur la page. */
+  {
+    role: "Secrétaire du BDE GEII",
+    company: "Bureau des étudiants, IUT de Montpellier, mandat 2026-2027",
+    period: "Depuis 2026",
+    tags: [],
+    bullets: [],
+    logo: "bde-geii.webp",
+  },
   {
     role: "Figurant",
     company: "France Télévisions, « Karma, trop jeunes pour se taire »",
@@ -298,6 +309,8 @@ export type Project = {
   note?: { titre: string; texte: string };
   /** Adresses en ligne. La première est aussi proposée sur la carte. */
   liens?: { label: string; url: string }[];
+  /** Avec qui le projet a été mené, et où cette personne le présente. */
+  equipe?: { mention: string; nom: string; url: string };
   /**
    * Photo de couverture — nom de fichier déposé dans `client/public/projets/`.
    * Tant que la clé est absente, la carte affiche proprement l'icône de repli.
@@ -308,7 +321,7 @@ export type Project = {
   /**
    * Année du BUT pendant laquelle le projet a été mené. Sert à regrouper les
    * projets dans la section Projets.
-   * Les trois projets académiques sont de BUT 1 (confirmé par Youri le 07/12/2026).
+   * Années confirmées par Youri les 07 et 08/12/2026.
    */
   annee?: 1 | 2 | 3;
   /**
@@ -323,31 +336,51 @@ export type Project = {
   documents?: PieceDossier[];
 };
 
+/**
+ * Eddie Fisher, binôme de Youri : il a pris part à tous ses projets d'école.
+ * Son site n'a pas de page par projet. `titre` est le nom de la fiche chez lui :
+ * le navigateur y défile tout seul. À omettre pour les fiches cachées derrière
+ * son bouton « Voir plus », que le navigateur ne peut pas atteindre.
+ */
+const avecEddie = (titre?: string, mention = "En binôme avec"): Project["equipe"] => ({
+  mention,
+  nom: "Eddie Fisher",
+  url: `https://eddiefisher3107.github.io/projets.html${titre ? `#:~:text=${encodeURIComponent(titre).replace(/-/g, "%2D")}` : ""}`,
+});
+
+/*
+ * Textes complétés le 08/12/2026 d'après le site d'Eddie Fisher et le LinkedIn de Youri.
+ * `highlights` : ce que Youri dit avoir fait. `fonctions` : le travail mené à plusieurs.
+ */
 export const academicProjects: Project[] = [
   {
     slug: "de-electronique",
     title: "Dé électronique",
     icon: Zap,
     origin: "BUT GEII",
-    summary: "Du schéma au prototype fonctionnel.",
-    desc: "Conception d'un circuit électronique complet : intégration des composants, tests de fonctionnement et correction des bugs électroniques.",
-    tags: ["Électronique", "PCB", "Hardware"],
-    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    summary: "Comprendre une carte, en réparer une autre.",
+    desc: "Étude du fonctionnement d'une carte de dé électronique, puis réparation d'une carte du même type, en panne.",
+    tags: ["Électronique", "Diagnostic", "Réparation", "Multimètre", "Oscilloscope"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier, d'octobre à novembre 2025.",
+    equipe: avecEddie("Dé électronique"),
+    cover: "de-electronique.webp",
     annee: 1,
-    /* Déduits de la description ci-dessus : réalisation d'un prototype, puis
-       identification et description des dysfonctionnements. À faire valider. */
-    acs: ["AC11.02", "AC12.02", "AC12.03"],
+    /* Identification et description des dysfonctionnements. À faire valider. */
+    acs: ["AC12.02", "AC12.03"],
     documents: [
       { type: "Cahier des charges", titre: "Cahier des charges du projet", fichier: "" },
       { type: "Fiche de mesures", titre: "Relevés et mesures", fichier: "" },
       { type: "Rapport", titre: "Rapport de projet", fichier: "" },
     ],
-    highlights: [
-      "Conception du circuit électronique complet.",
-      "Intégration des composants sur la carte.",
-      "Tests de fonctionnement du montage.",
-      "Identification et correction des bugs électroniques.",
-    ],
+    highlights: [],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Analyse du fonctionnement de la carte.",
+        "Mesures au multimètre et à l'oscilloscope.",
+        "Réparation d'une carte défectueuse similaire.",
+      ],
+    },
   },
   {
     slug: "carte-stm32",
@@ -355,9 +388,11 @@ export const academicProjects: Project[] = [
     icon: CircuitBoard,
     origin: "BUT GEII",
     summary: "Soudure fine et validation logicielle.",
-    desc: "Assemblage et soudure d'une carte STM32, contrôle des connexions et validation du fonctionnement en langage C (STMicroelectronics).",
-    tags: ["STM32", "C", "Embarqué", "Soudure"],
-    context: "Projet mené en BUT GEII, à l'IUT de Montpellier, sur matériel STMicroelectronics.",
+    desc: "Assemblage et soudure d'une carte STM32, contrôle des connexions et validation du fonctionnement en langage C (STMicroelectronics). Cette carte, nommée Jipada, relie le microcontrôleur à des cartes filles. Ses LED affichent des informations, ses interrupteurs et ses potentiomètres servent aux réglages.",
+    tags: ["STM32", "C", "Embarqué", "Soudure", "Multimètre"],
+    context: "Premier projet du BUT GEII, à l'IUT de Montpellier, de septembre à octobre 2025, sur matériel STMicroelectronics.",
+    equipe: avecEddie("Soudage carte Jipada"),
+    cover: "carte-stm32.webp",
     annee: 1,
     /* Réalisation d'un prototype matériel, puis application d'une procédure
        d'essais (contrôle des connexions, validation en C). À faire valider. */
@@ -372,16 +407,26 @@ export const academicProjects: Project[] = [
       "Contrôle des connexions avant mise sous tension.",
       "Validation du fonctionnement en langage C.",
     ],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Contrôle de la continuité des pistes au multimètre, avant de souder.",
+        "Essai des LED et des potentiomètres, une fois la carte montée.",
+        "Réemploi de la carte dans d'autres projets, dont le capteur de température PT100.",
+      ],
+    },
   },
   {
     slug: "robot-suiveur-de-ligne",
     title: "Robot suiveur de ligne",
     icon: Bot,
     origin: "BUT GEII",
-    summary: "Zéro microcontrôleur, tout en analogique.",
-    desc: "Conception d'un robot analogique avec capteurs de ligne, réglages électroniques fins et tests prototype jusqu'à la validation finale.",
-    tags: ["Robotique", "Capteurs", "Analogique"],
-    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    summary: "Une version analogique, une version numérique.",
+    desc: "Robot qui suit une ligne au sol : deux capteurs de lumière commandent deux moteurs. La première version est entièrement analogique, des réglages électroniques fins jusqu'à la validation du prototype. La seconde confie la commande à un programme, sur une carte Nucleo.",
+    tags: ["Robotique", "Capteurs", "Analogique", "STM32", "KiCad", "CubeIDE", "Oscilloscope"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier, à partir de janvier 2026.",
+    equipe: avecEddie("Robot suiveur de ligne"),
+    cover: "robot-suiveur-de-ligne.webp",
     annee: 1,
     /* Analyse fonctionnelle puis prototype, avec une campagne d'essais menée
        jusqu'à la validation finale. À faire valider. */
@@ -392,11 +437,135 @@ export const academicProjects: Project[] = [
       { type: "Rapport", titre: "Rapport de projet", fichier: "" },
     ],
     highlights: [
-      "Conception d'un robot entièrement analogique.",
+      "Conception d'une version entièrement analogique du robot.",
       "Intégration et câblage des capteurs de ligne.",
       "Réglages électroniques fins du suivi de trajectoire.",
       "Tests sur prototype jusqu'à la validation finale.",
     ],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Version analogique : essai de chaque partie séparément, puis passage sur une carte aux dimensions et aux règles de routage imposées.",
+        "Version numérique : programme sur carte Nucleo qui traite le signal des capteurs et commande les deux moteurs, avec ADC et DAC.",
+      ],
+    },
+  },
+  {
+    slug: "shield-moteur",
+    title: "Shield moteur",
+    icon: Cog,
+    origin: "BUT GEII",
+    status: "En développement",
+    summary: "Piloter un moteur depuis une carte Nucleo.",
+    desc: "Conception d'une carte d'extension qui permet à une carte Nucleo F303RE de piloter un moteur.",
+    tags: ["KiCad", "PCB", "Nucleo F303RE", "Draw.io"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    note: {
+      titre: "Projet en cours",
+      texte: "Le tracé des connexions de puissance est en cours de correction, pour supporter le courant du moteur. Viendront ensuite la fabrication, la soudure et les essais. L'image est une vue 3D de la carte.",
+    },
+    equipe: avecEddie("Shield Moteur"),
+    cover: "shield-moteur.webp",
+    annee: 2,
+    highlights: [],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Choix des composants et schéma électrique.",
+        "Routage du circuit imprimé.",
+        "Rédaction de la procédure de test.",
+      ],
+    },
+  },
+  {
+    slug: "transmission-infrarouge",
+    title: "Transmission infrarouge",
+    icon: RadioReceiver,
+    origin: "BUT GEII",
+    summary: "Une panne cherchée signal par signal.",
+    desc: "Analyse et réparation d'un système de transmission infrarouge en panne, composé d'une carte émettrice et d'une carte réceptrice.",
+    tags: ["Électronique", "Diagnostic", "Réparation", "Oscilloscope", "Multimètre"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    equipe: avecEddie("Transmission infra-rouge"),
+    cover: "infrarouge-emetteur.webp",
+    gallery: ["infrarouge-recepteur.webp"],
+    annee: 2,
+    highlights: [],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Comparaison de chaque signal avec celui attendu.",
+        "Localisation de la panne : la LED infrarouge.",
+        "Remplacement du composant défectueux.",
+      ],
+    },
+  },
+  {
+    slug: "capteur-pt100",
+    title: "Capteur PT100",
+    icon: Thermometer,
+    origin: "BUT GEII",
+    summary: "De la sonde de température aux LED.",
+    desc: "Conception d'une carte fille qui adapte la tension issue d'un capteur de température PT100, pour qu'un microcontrôleur puisse la lire.",
+    tags: ["KiCad", "CubeIDE", "Capteurs", "Soudure", "Oscilloscope", "Multimètre"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    equipe: avecEddie(),
+    annee: 1,
+    highlights: [],
+    fonctions: {
+      titre: "Ce que nous avons fait à deux",
+      points: [
+        "Conception de la carte fille sous KiCad.",
+        "Affichage de la température sur les LED de la carte Jipada.",
+      ],
+    },
+  },
+  {
+    slug: "testeur-de-batterie",
+    title: "Testeur de batterie",
+    icon: BatteryMedium,
+    origin: "BUT GEII",
+    summary: "Le niveau de charge en trois LED.",
+    desc: "Réalisation d'une carte qui, branchée sur une batterie, indique si sa charge est pleine, intermédiaire ou basse. Trois LED de couleurs différentes donnent le résultat, et un potentiomètre règle le seuil intermédiaire.",
+    tags: ["KiCad", "Électronique", "Soudure", "Multimètre"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    equipe: avecEddie(),
+    annee: 1,
+    highlights: [],
+  },
+  {
+    slug: "commande-de-malaxeur",
+    title: "Commande de malaxeur",
+    icon: SlidersHorizontal,
+    origin: "BUT GEII",
+    summary: "L'interface de pilotage d'une machine.",
+    desc: "Réalisation, sous Control Expert, de l'interface de commande d'un malaxeur. Elle devait régler sa vitesse, son sens de rotation et sa position d'arrêt, et afficher la température.",
+    tags: ["Control Expert", "Automatisme"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier.",
+    equipe: avecEddie(),
+    annee: 1,
+    highlights: [],
+  },
+  {
+    slug: "tracker-de-lumiere",
+    title: "Tracker de lumière",
+    icon: Sun,
+    origin: "BUT GEII",
+    summary: "Une carte qui suit la lumière.",
+    desc: "Étude d'un système qui suit une source lumineuse grâce à un moteur pas à pas.",
+    tags: ["CubeIDE", "Moteur pas à pas", "Draw.io", "Multimètre", "Présentation orale"],
+    context: "Projet mené en BUT GEII, à l'IUT de Montpellier, dans un groupe de cinq étudiants.",
+    equipe: avecEddie(undefined, "En groupe de cinq, avec"),
+    annee: 1,
+    highlights: [],
+    fonctions: {
+      titre: "Ce que nous avons fait en groupe",
+      points: [
+        "Analyse électronique du système.",
+        "Écriture du programme qui le pilote.",
+        "Présentation orale de son fonctionnement.",
+      ],
+    },
   },
 ];
 

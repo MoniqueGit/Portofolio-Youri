@@ -17,15 +17,16 @@ export function ProjectMedia({ project }: { project: Project }) {
   const Icone = project.icon;
   if (project.cover && !absente) {
     return (
-      <img
-        src={photo(project.cover)}
-        alt={`Projet ${project.title}`}
-        onError={() => setAbsente(true)}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className="h-full w-full object-cover"
-      />
+      <div className="cr-photo">
+        <img
+          src={photo(project.cover)}
+          alt={`Projet ${project.title}`}
+          onError={() => setAbsente(true)}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </div>
     );
   }
   return <Slot3D nom={`projet-${project.slug}`} repli={<Icone strokeWidth={1} />} />;
@@ -33,6 +34,24 @@ export function ProjectMedia({ project }: { project: Project }) {
 
 function Titre({ children }: { children: string }) {
   return <h3 className="mt-9 border-t pt-5 font-semibold">{children}</h3>;
+}
+
+function Lien({ label, url }: { label: string; url: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-h-12 items-center gap-3 rounded-lg border bg-surface px-4 py-2.5 transition-colors hover:bg-white"
+    >
+      <span className="flex-1">
+        {label}
+        <span className="sr-only"> (nouvel onglet)</span>
+      </span>
+      <span className="hidden text-[0.9375rem] text-muted-foreground sm:inline">{new URL(url).host}</span>
+      <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+    </a>
+  );
 }
 
 function Points({ titre, points }: { titre: string; points: string[] }) {
@@ -86,22 +105,19 @@ export function ProjectDossier({ project: ouvert, onClose }: { project: Project 
                   <ul className="mt-4 grid gap-2">
                     {project.liens.map((l) => (
                       <li key={l.url}>
-                        <a
-                          href={l.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex min-h-12 items-center gap-3 rounded-lg border bg-surface px-4 py-2.5 transition-colors hover:bg-white"
-                        >
-                          <span className="flex-1">
-                            {l.label}
-                            <span className="sr-only"> (nouvel onglet)</span>
-                          </span>
-                          <span className="hidden text-[0.9375rem] text-muted-foreground sm:inline">{new URL(l.url).host}</span>
-                          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        </a>
+                        <Lien {...l} />
                       </li>
                     ))}
                   </ul>
+                </>
+              )}
+
+              {project.equipe && (
+                <>
+                  <Titre>{`${project.equipe.mention} ${project.equipe.nom}`}</Titre>
+                  <div className="mt-4">
+                    <Lien label="Voir ce projet sur son site" url={project.equipe.url} />
+                  </div>
                 </>
               )}
 
