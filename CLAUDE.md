@@ -161,10 +161,14 @@ WebGL et toute la 3D s'exécutent dans le NAVIGATEUR du visiteur. GitHub Pages e
 Vercel servent les mêmes fichiers statiques. Changer d'hébergeur n'ouvre aucune
 possibilité d'animation — ça ne ferait que déplacer le déploiement.
 
+## Cahier des charges du portfolio BUT2 (11/12/2026)
+Exigences de l'IUT, écarts et tâches : `docs/portfolio-but2.md`. À lire avant toute évolution
+de la structure ou du contenu. Rendu du lien le **18/01/2027**.
+
 ## Git
-- Remote GitHub : `github` → https://github.com/MoniqueGit/Portofolio-Youri.git
+- Remote GitHub : `origin` → https://github.com/MoniqueGit/Portofolio-Youri.git
 - Branche principale : `main`
-- Push : `git push github main`
+- Push : `git push origin main` **déploie le site** : jamais sans l'accord explicite de Youri
 
 ## Logo Collins Aerospace
 - Déposer le fichier dans `client/public/collins/` (PNG ou SVG, fond transparent,
